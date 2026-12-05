@@ -76,7 +76,12 @@ export function BeAMemberPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [successData, setSuccessData] = useState<{ id: string; name: string; depts: string[] } | null>(null);
+  const [successData, setSuccessData] = useState<{
+    id: string;
+    name: string;
+    depts: string[];
+    syncStatus?: "PENDING" | "SYNCED" | "FAILED";
+  } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Multi-select department toggle — preserves exact existing logic
@@ -152,7 +157,8 @@ export function BeAMemberPage() {
       setSuccessData({
         id: result.data?.id || "NSC-MEMBER",
         name: `${firstName.trim()} ${lastName.trim()}`,
-        depts: selectedDepartments,
+        depts: result.data?.departments || selectedDepartments,
+        syncStatus: result.data?.sheetsSync?.status,
       });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
@@ -212,10 +218,10 @@ export function BeAMemberPage() {
                 className="object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.65)] pointer-events-none"
               />
 
-              {/* Decorative Washi Tape Accent on Top-Left Corner */}
+              {/* Decorative Washi Tape Accent on Top-Left Corner (hidden on narrow mobile to avoid double-tape artwork overlap) */}
               <div
                 aria-hidden="true"
-                className="absolute -top-3 sm:-top-4 left-6 sm:left-12 w-20 sm:w-28 h-7 sm:h-9 z-20 pointer-events-none -rotate-6 opacity-95"
+                className="hidden sm:block absolute -top-3 sm:-top-4 left-6 sm:left-12 w-20 sm:w-28 h-7 sm:h-9 z-20 pointer-events-none -rotate-6 opacity-95"
               >
                 <Image
                   src="/assets/nsc/be-a-member/panels/pink_washi_tape.png"
@@ -324,12 +330,12 @@ export function BeAMemberPage() {
             <div className="lg:col-span-7 w-full flex justify-center lg:justify-end">
               <div
                 id="membership-form"
-                className="relative w-full max-w-[580px] transition-all"
+                className="relative w-full max-w-[580px] transition-all rounded-2xl bg-[#FCF5E7] border-2 border-[#D8C19B] shadow-[0_18px_40px_rgba(0,0,0,0.6)] md:rounded-none md:bg-transparent md:border-0 md:shadow-none"
               >
-                {/* 1. Authentic Torn Parchment Panel Asset with Real Torn Edges & Clip */}
+                {/* 1. Authentic Torn Parchment Panel Asset with Real Torn Edges & Clip (md+) */}
                 <div
                   aria-hidden="true"
-                  className="absolute -inset-x-3 sm:-inset-x-5 -inset-y-5 sm:-inset-y-7 pointer-events-none z-0 filter drop-shadow-[0_22px_45px_rgba(0,0,0,0.65)]"
+                  className="hidden md:block absolute -inset-x-5 -inset-y-7 pointer-events-none z-0 filter drop-shadow-[0_22px_45px_rgba(0,0,0,0.65)]"
                 >
                   <Image
                     src="/assets/nsc/be-a-member/panels/membership_form_parchment_panel.png"
@@ -340,10 +346,10 @@ export function BeAMemberPage() {
                   />
                 </div>
 
-                {/* 2. Decorative Washi Tape on Top-Left Corner of Parchment */}
+                {/* 2. Decorative Washi Tape on Top-Left Corner of Parchment (md+) */}
                 <div
                   aria-hidden="true"
-                  className="absolute -top-5 sm:-top-7 -left-3 sm:-left-4 w-20 sm:w-28 h-7 sm:h-9 z-20 pointer-events-none -rotate-12 opacity-95 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+                  className="hidden md:block absolute -top-7 -left-4 w-28 h-9 z-20 pointer-events-none -rotate-12 opacity-95 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
                 >
                   <Image
                     src="/assets/nsc/be-a-member/panels/pink_washi_tape.png"
@@ -357,7 +363,7 @@ export function BeAMemberPage() {
                 {/* 3. Decorative Silver Wire Paperclip on Top-Right Corner */}
                 <div
                   aria-hidden="true"
-                  className="absolute -top-3 sm:-top-5 right-6 sm:right-10 z-20 pointer-events-none filter drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+                  className="hidden sm:block absolute -top-4 right-5 md:-top-5 md:right-10 z-20 pointer-events-none filter drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
                 >
                   <svg width="34" height="64" viewBox="0 0 34 64" fill="none">
                     {/* Shadow layer */}
@@ -385,7 +391,7 @@ export function BeAMemberPage() {
                 </div>
 
                 {/* 4. Form Content container cleanly padded within parchment */}
-                <div className="relative z-10 px-6 sm:px-10 md:px-12 pt-11 sm:pt-13 pb-8 sm:pb-10">
+                <div className="relative z-10 px-4 sm:px-8 md:px-12 pt-7 sm:pt-9 md:pt-13 pb-7 sm:pb-9 md:pb-10">
                   {/* Form Header matching Visual Reference: 📋 + 🌿 NSC 🌿 + Membership Form + Pill */}
                   <div className="flex flex-col items-center text-center pb-3 mb-3 select-none">
                     {/* Row with Clipboard Icon and Titles */}
@@ -466,13 +472,13 @@ export function BeAMemberPage() {
                           <input
                             id="first-name"
                             type="text"
+                            autoComplete="given-name"
                             required
                             value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
                             placeholder="Enter your first name"
-                            className={`w-full px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${
-                              fieldErrors.firstName ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
-                            }`}
+                            className={`w-full min-h-[46px] px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${fieldErrors.firstName ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
+                              }`}
                           />
                           {fieldErrors.firstName && (
                             <p className="mt-1 text-[11px] text-red-700 font-medium">
@@ -492,13 +498,13 @@ export function BeAMemberPage() {
                           <input
                             id="last-name"
                             type="text"
+                            autoComplete="family-name"
                             required
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             placeholder="Enter your last name"
-                            className={`w-full px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${
-                              fieldErrors.lastName ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
-                            }`}
+                            className={`w-full min-h-[46px] px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${fieldErrors.lastName ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
+                              }`}
                           />
                           {fieldErrors.lastName && (
                             <p className="mt-1 text-[11px] text-red-700 font-medium">
@@ -508,7 +514,7 @@ export function BeAMemberPage() {
                         </div>
                       </div>
 
-                      {/* Row 2: Phone Number with Country Code Pill (DZ +213) */}
+                      {/* Row 2: Phone Number with Country Code Pill (SVG Algerian Flag +213) */}
                       <div>
                         <label
                           htmlFor="phone-number"
@@ -518,22 +524,33 @@ export function BeAMemberPage() {
                           Phone Number <span className="text-red-600 font-bold">*</span>
                         </label>
                         <div className="flex items-center gap-2">
-                          <div className="shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 sm:py-3 rounded-full bg-[#FAF3E5] border border-[#E5DAC6] text-stone-800 text-xs sm:text-sm font-bold shadow-xs select-none">
-                            <span aria-hidden="true">🇩🇿</span>
+                          <div className="shrink-0 min-h-[46px] flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-full bg-[#FAF3E5] border border-[#E5DAC6] text-stone-800 text-sm font-bold shadow-xs select-none">
+                            <svg
+                              width="18"
+                              height="12"
+                              viewBox="0 0 24 16"
+                              className="rounded-[2px] border border-stone-300/70 shrink-0"
+                              aria-hidden="true"
+                            >
+                              <rect width="12" height="16" fill="#006633" />
+                              <rect x="12" width="12" height="16" fill="#FFFFFF" />
+                              <path d="M13.8 4.2a4.4 4.4 0 1 0 0 7.6 3.5 3.5 0 1 1 0-7.6Z" fill="#D21034" />
+                              <polygon points="15,6.4 15.5,7.6 16.8,7.6 15.8,8.4 16.1,9.6 15,8.9 13.9,9.6 14.2,8.4 13.2,7.6 14.5,7.6" fill="#D21034" />
+                            </svg>
                             <span>DZ</span>
                             <span>+213</span>
-                            <span className="text-[10px] text-stone-500">⌵</span>
                           </div>
                           <input
                             id="phone-number"
                             type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
                             required
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
-                            placeholder="Example: 0550 12 34 56"
-                            className={`flex-1 min-w-0 px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${
-                              fieldErrors.phone ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
-                            }`}
+                            placeholder="0550 12 34 56"
+                            className={`flex-1 min-w-0 min-h-[46px] px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${fieldErrors.phone ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
+                              }`}
                           />
                         </div>
                         {fieldErrors.phone && (
@@ -555,13 +572,14 @@ export function BeAMemberPage() {
                         <input
                           id="email-address"
                           type="email"
+                          inputMode="email"
+                          autoComplete="email"
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="your.email@example.com"
-                          className={`w-full px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${
-                            fieldErrors.email ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
-                          }`}
+                          className={`w-full min-h-[46px] px-4 py-2.5 sm:py-3 rounded-full bg-white border text-stone-900 placeholder:text-stone-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#85192D]/30 focus:border-[#85192D] shadow-xs transition-all ${fieldErrors.email ? "border-red-500 bg-red-50/70" : "border-[#E5DAC6]"
+                            }`}
                         />
                         {fieldErrors.email && (
                           <p className="mt-1 text-[11px] text-red-700 font-medium">
@@ -572,18 +590,21 @@ export function BeAMemberPage() {
 
                       {/* Row 4: Department Selection with 6 Polished Cards */}
                       <div>
-                        <div className="flex items-center justify-between mb-2">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
                           <label className="block text-xs sm:text-sm font-bold text-stone-800">
                             <span className="inline-block mr-1 text-[#85192D]" aria-hidden="true">📚</span>
-                            Choose your Department <span className="text-red-600 font-bold">*</span>
+                            Choose your{" "}
+                            <span className="whitespace-nowrap">
+                              Department <span className="text-red-600 font-bold">*</span>
+                            </span>
                           </label>
-                          <span className="text-[11px] text-stone-500 font-medium">
+                          <span className="text-[11px] text-stone-600 font-medium">
                             Multiple choices allowed
                           </span>
                         </div>
 
-                        {/* 6 Direct Department Selection Cards Matching Reference Grid */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                        {/* 6 Direct Department Selection Cards (full text readable on every screen!) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                           {DEPARTMENTS.map((dept) => {
                             const isSelected = selectedDepartments.includes(dept.id);
                             return (
@@ -592,32 +613,30 @@ export function BeAMemberPage() {
                                 type="button"
                                 onClick={() => toggleDepartment(dept.id)}
                                 aria-pressed={isSelected}
-                                className={`group relative flex items-center justify-between p-2 sm:p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer select-none text-left ${
-                                  isSelected
-                                    ? "bg-white border-[#85192D] shadow-[0_4px_12px_rgba(133,25,45,0.18)] ring-2 ring-[#85192D]/25 scale-[1.02]"
-                                    : "bg-white/95 border-[#E5DAC6] hover:border-[#85192D]/50 hover:bg-white hover:scale-[1.01] shadow-2xs"
-                                }`}
+                                className={`group relative min-h-[48px] flex items-center justify-between p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer select-none text-left ${isSelected
+                                  ? "bg-white border-[#85192D] shadow-[0_4px_12px_rgba(133,25,45,0.18)] ring-2 ring-[#85192D]/25 scale-[1.01]"
+                                  : "bg-white/95 border-[#E5DAC6] hover:border-[#85192D]/50 hover:bg-white hover:scale-[1.01] shadow-2xs"
+                                  }`}
                               >
-                                <div className="flex items-center gap-2 min-w-0 pr-1">
+                                <div className="flex items-center gap-2 min-w-0 pr-1.5">
                                   <span
-                                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-sm shrink-0 shadow-2xs transition-transform group-hover:scale-105"
+                                    className="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 shadow-2xs transition-transform group-hover:scale-105"
                                     style={{ backgroundColor: dept.lightBg, color: dept.color }}
                                     aria-hidden="true"
                                   >
                                     {dept.icon}
                                   </span>
-                                  <span className="text-xs sm:text-[13px] font-bold text-stone-900 truncate">
+                                  <span className="text-[13px] lg:text-[12px] leading-tight font-bold text-stone-900">
                                     {dept.name}
                                   </span>
                                 </div>
 
                                 {/* Rounded Checkbox */}
                                 <div
-                                  className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all ${
-                                    isSelected
-                                      ? "bg-[#85192D] border-[#85192D] text-white"
-                                      : "border-[#D1C7B7] bg-[#FAF6EE]"
-                                  }`}
+                                  className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all ${isSelected
+                                    ? "bg-[#85192D] border-[#85192D] text-white"
+                                    : "border-[#D1C7B7] bg-[#FAF6EE]"
+                                    }`}
                                   aria-hidden="true"
                                 >
                                   {isSelected && <span className="text-xs font-black">✓</span>}
@@ -636,11 +655,11 @@ export function BeAMemberPage() {
 
                       {/* Row 5: Submit Button with Radiant Yellow Sparkle Doodles */}
                       <div className="pt-3 flex flex-col items-center">
-                        <div className="relative inline-flex items-center justify-center">
-                          {/* Left Yellow Sparkle Doodle */}
+                        <div className="relative w-full sm:w-auto inline-flex items-center justify-center">
+                          {/* Left Yellow Sparkle Doodle (sm+) */}
                           <div
                             aria-hidden="true"
-                            className="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-8 h-8 pointer-events-none select-none"
+                            className="hidden sm:block absolute -left-12 top-1/2 -translate-y-1/2 w-8 h-8 pointer-events-none select-none"
                           >
                             <svg width="100%" height="100%" viewBox="0 0 32 32" fill="none">
                               <path d="M24 28C18 24 14 18 10 10" stroke="#F5B82E" strokeWidth="3" strokeLinecap="round" />
@@ -649,11 +668,11 @@ export function BeAMemberPage() {
                             </svg>
                           </div>
 
-                          {/* Submit Button */}
+                          {/* Submit Button (>= 48px height, full-width on narrow phones) */}
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="group relative inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-3 sm:py-3.5 rounded-full font-serif font-black text-sm sm:text-base text-white tracking-wide shadow-[0_10px_24px_rgba(122,19,38,0.55)] hover:shadow-[0_14px_30px_rgba(122,19,38,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                            className="group relative w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-7 sm:px-12 py-3 sm:py-3.5 rounded-full font-serif font-black text-sm sm:text-base text-white tracking-wide shadow-[0_10px_24px_rgba(122,19,38,0.55)] hover:shadow-[0_14px_30px_rgba(122,19,38,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                             style={{
                               background:
                                 "linear-gradient(135deg, #6B1020 0%, #85192D 45%, #9C1F36 100%)",
@@ -666,10 +685,10 @@ export function BeAMemberPage() {
                             <span>{isSubmitting ? "Submitting Application..." : "Become a Member"}</span>
                           </button>
 
-                          {/* Right Yellow Sparkle Doodle */}
+                          {/* Right Yellow Sparkle Doodle (sm+) */}
                           <div
                             aria-hidden="true"
-                            className="absolute -right-10 sm:-right-12 top-1/2 -translate-y-1/2 w-8 h-8 pointer-events-none select-none scale-x-[-1]"
+                            className="hidden sm:block absolute -right-12 top-1/2 -translate-y-1/2 w-8 h-8 pointer-events-none select-none scale-x-[-1]"
                           >
                             <svg width="100%" height="100%" viewBox="0 0 32 32" fill="none">
                               <path d="M24 28C18 24 14 18 10 10" stroke="#F5B82E" strokeWidth="3" strokeLinecap="round" />
@@ -709,6 +728,19 @@ export function BeAMemberPage() {
                         <p className="text-stone-700">
                           <strong>Selected Departments:</strong> {successData?.depts.join(", ")}
                         </p>
+                        {successData?.syncStatus && (
+                          <p
+                            className={`text-[11px] font-medium ${
+                              successData.syncStatus === "SYNCED"
+                                ? "text-emerald-800"
+                                : "text-amber-800"
+                            }`}
+                          >
+                            {successData.syncStatus === "SYNCED"
+                              ? "✓ Application synced to NSC records spreadsheet."
+                              : "✓ Saved securely in NSC database (backup spreadsheet sync queued — no need to submit again)."}
+                          </p>
+                        )}
                         <p className="text-stone-500 text-[11px]">
                           Your official membership card is displayed on the right. You can print or save it anytime!
                         </p>
@@ -719,7 +751,7 @@ export function BeAMemberPage() {
                         <button
                           type="button"
                           onClick={() => window.print()}
-                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#85192D] hover:bg-[#9E1F37] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#85192D] hover:bg-[#9E1F37] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
                         >
                           <span aria-hidden="true">🖨️</span>
                           <span>Print / Save Member Card</span>
@@ -727,7 +759,7 @@ export function BeAMemberPage() {
                         <button
                           type="button"
                           onClick={resetForm}
-                          className="px-6 py-2.5 rounded-full bg-[#173F23] hover:bg-[#1E4D2B] text-amber-50 font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                          className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#173F23] hover:bg-[#1E4D2B] text-amber-50 font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
                         >
                           Submit Another Application
                         </button>

@@ -122,7 +122,7 @@ export function WelcomeSection() {
 
       {/* Mobile-First Portrait Layout (< md / 768px): Deliberate Scrapbook Composition */}
       <div
-        className="relative md:hidden w-full min-h-[max(100dvh,780px)] flex flex-col justify-between overflow-hidden pt-[74px] pb-4 px-3"
+        className="relative md:hidden w-full min-h-[min(100dvh,760px)] flex flex-col justify-evenly overflow-hidden pt-[76px] pb-5 px-3"
         style={{
           background:
             "radial-gradient(ellipse at 50% 42%, #134C2A 0%, #0B361D 62%, #062111 100%)",
@@ -184,7 +184,7 @@ export function WelcomeSection() {
         </div>
 
         {/* Foreground Scrapbook Stack */}
-        <div className="relative z-20 w-full max-w-[460px] mx-auto flex flex-col items-center flex-1 justify-between">
+        <div className="relative z-20 w-full max-w-[440px] mx-auto flex flex-col items-center justify-evenly gap-1.5 flex-1">
           {/* Row 1: NS Club Logo */}
           <div
             className="w-[44%] max-w-[196px] mt-1"
@@ -245,11 +245,11 @@ export function WelcomeSection() {
           <div className="w-full flex items-end justify-between px-1 pt-1">
             <WavingGirlCanvas
               elementId="mobile-nsc-girl"
-              wrapperClassName="relative z-30 w-[58%] max-w-[254px] ml-6 pointer-events-auto"
+              wrapperClassName="relative z-30 w-[58%] max-w-[248px] ml-[6%] sm:ml-6 pointer-events-auto"
               hasAutoWavedRef={hasAutoWavedRef}
             />
 
-            <div className="w-[25%] max-w-[106px] mb-2 mr-1">
+            <div className="w-[24%] max-w-[102px] mb-2 mr-1 shrink-0">
               <Image
                 src="/assets/nsc/objects/nsc-plaque-blue-mobile.webp"
                 alt="Vertical blue NSC string-art plaque"

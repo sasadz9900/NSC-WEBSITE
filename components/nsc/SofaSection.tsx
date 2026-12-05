@@ -629,6 +629,7 @@ export function SofaSection() {
         if (e.cancelable) {
           e.preventDefault();
         }
+
         showWarningNotice();
       }
     };
@@ -1488,7 +1489,7 @@ export function SofaSection() {
       {/* MOBILE LAYOUT (< md / 768px): Dedicated Scrapbook Layout */}
       {/* ========================================================= */}
       <div
-        className="relative md:hidden w-full min-h-[max(100dvh,820px)] flex flex-col justify-between overflow-hidden pt-[74px] pb-6 px-4 transition-[background] duration-[550ms] ease-in-out"
+        className="relative md:hidden w-full flex flex-col justify-between gap-3 overflow-hidden pt-[76px] pb-12 px-3 sm:px-4 transition-[background] duration-[550ms] ease-in-out"
         style={{
           background: isLampOn
             ? "radial-gradient(ellipse at 50% 38%, #144E2C 0%, #0B361D 60%, #062111 100%)"
@@ -1517,70 +1518,58 @@ export function SofaSection() {
           />
         </div>
 
-        {/* Mobile Header: Hanging Lamp & Title */}
-        <div className="relative z-20 w-full flex items-start justify-between mt-2 px-1">
-          {/* Floral Guitar Hotspot & Visual */}
-          <div className="w-20 h-44 relative">
+        {/* Mobile Header: Title Card & Hanging Copper Lamp */}
+        <div className="relative z-20 w-full max-w-[440px] mx-auto flex items-start justify-between gap-2 px-1">
+          {/* Scrapbook Title Card */}
+          <div className="flex-1 flex flex-col items-start pt-2 text-left">
+            <div className="bg-[#FAF2E1] text-[#3D2517] px-4 py-1.5 rounded-sm border border-[#D5C2A4] shadow-md rotate-[-1deg]">
+              <h2 className="text-lg font-serif font-bold tracking-tight">The Sofa</h2>
+            </div>
+            <p className="text-[12px] leading-snug font-mono text-stone-200/95 mt-2 max-w-[230px]">
+              Our favorite spot to chat, share ideas, and unwind.
+            </p>
             <button
               type="button"
-              onClick={handleGuitarPluck}
-              aria-label="Play one guitar string"
-              className="w-full h-full block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-              style={{
-                transformOrigin: "bottom center",
-                transform: isGuitarTilted ? "rotate(-2deg) scale(0.98)" : "none",
-                transition: "transform 180ms ease-out",
-              }}
+              onClick={handleLampToggle}
+              aria-pressed={isLampOn}
+              className="mt-2.5 min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#133D24]/90 hover:bg-[#194E2E] text-[#FCEFD5] border border-[#F3DFBC]/35 text-[11px] font-mono font-semibold shadow-sm active:scale-95 transition-all"
             >
-              <Image
-                src="/assets/nsc/page03/guitar/nsc_guitar_floral_cutout.png"
-                alt="Floral guitar"
-                width={216}
-                height={521}
-                className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)]"
-              />
+              <span aria-hidden="true">{isLampOn ? "💡" : "🌙"}</span>
+              <span>{isLampOn ? "Lamp On • Tap to Dim" : "Lamp Off • Tap to Light"}</span>
             </button>
           </div>
 
-          {/* Central Scrapbook Title Card */}
-          <div className="flex-1 flex flex-col items-center pt-2 px-2 text-center">
-            <div className="bg-[#FAF2E1] text-[#3D2517] px-3.5 py-1.5 rounded-sm border border-[#D5C2A4] shadow-md rotate-[-1deg]">
-              <h2 className="text-base font-serif font-bold tracking-tight">The Sofa</h2>
-            </div>
-            <p className="text-[11px] font-mono text-stone-300 mt-1.5 max-w-[190px]">
-              Our favorite spot to chat, share ideas, and unwind.
-            </p>
-          </div>
-
-          {/* Lamp Toggle Hotspot (Mobile) */}
-          <div className="w-18 h-30 relative flex items-center justify-center">
+          {/* Lamp Toggle Hotspot (Mobile — seamless cutout asset) */}
+          <div className="w-24 sm:w-28 shrink-0 relative flex items-start justify-end -mt-2">
             <button
               type="button"
               onClick={handleLampToggle}
               aria-label="Toggle the hanging lamp"
               aria-pressed={isLampOn}
-              className="w-16 h-28 relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg group"
+              className="w-[84px] h-[108px] sm:w-[96px] sm:h-[123px] relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-xl group flex items-center justify-center"
             >
               <Image
                 src={isLampOn ? "/assets/nsc/page03/lamp/lamp_mobile_fixture_on.png" : "/assets/nsc/page03/lamp/lamp_mobile_fixture_off.png"}
                 alt="Hanging copper lamp fixture"
-                width={180}
-                height={310}
+                width={222}
+                height={285}
                 priority
                 className={`w-full h-full object-contain pointer-events-none transition-all duration-[500ms] ${isLampOn
-                  ? "brightness-105 drop-shadow-[0_0_20px_rgba(255,200,90,0.7)]"
-                  : "brightness-95 opacity-90"
+                  ? "brightness-105 drop-shadow-[0_0_20px_rgba(255,200,90,0.65)]"
+                  : "brightness-95 opacity-95"
                   }`}
               />
             </button>
           </div>
         </div>
 
-        {/* Mobile Character Speech / Warning Note */}
-        {(isMessy || characterState === "thank_you_hold" || navWarningActive) && (
-          <div className="relative z-30 w-full flex justify-center px-4 my-2">
+        {/* Mobile Character Speech / Warning Note (Fixed-height slot prevents vertical jumps) */}
+        <div className="relative z-30 w-full max-w-[440px] mx-auto min-h-[44px] flex items-center justify-center px-2">
+          {isMessy || characterState === "thank_you_hold" || navWarningActive ? (
             <div
-              className={`px-4 py-2 rounded-sm text-xs font-mono font-bold text-center shadow-lg max-w-[320px] ${navWarningActive
+              role="status"
+              aria-live="polite"
+              className={`px-4 py-2 rounded-sm text-xs font-mono font-bold text-center shadow-lg max-w-[330px] ${navWarningActive
                 ? "bg-[#FBE8D3] text-[#7A1F1D] border-2 border-[#D94F3D] rotate-[-1deg]"
                 : characterState === "thank_you_hold"
                   ? "bg-[#FFF9EA] text-[#1E4D2B] border-2 border-[#3C8C56] rotate-[1deg]"
@@ -1593,27 +1582,52 @@ export function SofaSection() {
                   ? "Thank you!"
                   : "Don't mess up our place!"}
             </div>
-          </div>
-        )}
+          ) : (
+            <p className="text-[11px] font-mono text-emerald-100/80 text-center">
+              Toss the cushions, pluck the guitar, or dim the lamp.
+            </p>
+          )}
+        </div>
 
-        {/* Mobile Scene: Sofa + Seated Character + Pillows */}
-        <div className="relative z-20 w-full max-w-[420px] mx-auto aspect-[1.15] flex items-center justify-center my-auto">
+        {/* Mobile Scene: Grounded Guitar + Sofa + Seated Character + Pillows */}
+        <div className="relative z-20 w-full max-w-[420px] mx-auto aspect-[1.08] flex items-center justify-center">
           {/* Subtle Grounding Shadow below Pallet (Mobile) */}
           <div
             className="pointer-events-none absolute z-[8]"
             style={{
-              left: "10%",
-              right: "10%",
-              bottom: "3%",
+              left: "12%",
+              right: "8%",
+              bottom: "4%",
               height: "12px",
               background:
-                "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.22) 0%, transparent 75%)",
+                "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.25) 0%, transparent 75%)",
               filter: "blur(3px)",
             }}
           />
 
+          {/* Floral Guitar Grounded Next to Sofa */}
+          <button
+            type="button"
+            onClick={handleGuitarPluck}
+            aria-label="Play one guitar string"
+            className="absolute left-0 bottom-[10%] w-[21%] min-w-[48px] max-w-[82px] aspect-[216/521] z-[26] block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg"
+            style={{
+              transformOrigin: "bottom center",
+              transform: isGuitarTilted ? "rotate(-8deg) scale(0.98)" : "rotate(-5deg)",
+              transition: "transform 180ms ease-out",
+            }}
+          >
+            <Image
+              src="/assets/nsc/page03/guitar/nsc_guitar_floral_cutout.png"
+              alt="Floral guitar resting by the sofa"
+              width={216}
+              height={521}
+              className="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]"
+            />
+          </button>
+
           {/* Pallet Sofa Base */}
-          <div className="absolute inset-x-2 bottom-4 top-10 pointer-events-none z-[10]">
+          <div className="absolute left-[10%] right-[2%] bottom-3 top-10 pointer-events-none z-[10]">
             <Image
               src="/assets/nsc/page03/furniture/sofa_epal_base.png"
               alt="Sofa base"
@@ -1622,40 +1636,40 @@ export function SofaSection() {
             />
           </div>
 
-          {/* Pillow 1 Snap Drop Zone Outline (Mobile) */}
+          {/* Pillow 1 Snap Drop Zone Outline (Mobile — aligned on sofa seat) */}
           <div
             className={`pointer-events-none absolute z-[12] transition-opacity duration-300 ${highlightDropZones ? "opacity-100" : "opacity-0"
               }`}
             style={{
-              left: "14%",
-              bottom: "22%",
-              width: "28%",
-              height: "28%",
+              left: "20.5%",
+              bottom: "33.5%",
+              width: "21%",
+              height: "21%",
               border: "2px dashed rgba(255, 230, 150, 0.75)",
               borderRadius: "12px",
               boxShadow: "0 0 12px rgba(255, 200, 80, 0.4)",
             }}
           />
 
-          {/* Pillow 2 Snap Drop Zone Outline (Mobile) */}
+          {/* Pillow 2 Snap Drop Zone Outline (Mobile — aligned on sofa seat) */}
           <div
             className={`pointer-events-none absolute z-[12] transition-opacity duration-300 ${highlightDropZones ? "opacity-100" : "opacity-0"
               }`}
             style={{
-              right: "14%",
-              bottom: "22%",
-              width: "28%",
-              height: "28%",
+              right: "12.5%",
+              bottom: "33.5%",
+              width: "20%",
+              height: "20%",
               border: "2px dashed rgba(255, 230, 150, 0.75)",
               borderRadius: "12px",
               boxShadow: "0 0 12px rgba(255, 200, 80, 0.4)",
             }}
           />
 
-          {/* Seated NSC Girl (Pre-mounted frame stack prevents blank-sofa flashes) */}
-          <div className="absolute inset-x-12 bottom-8 top-0 pointer-events-none z-[20] flex items-center justify-center">
+          {/* Seated NSC Girl (Fluid scaling prevents cramped mobile width) */}
+          <div className="absolute left-[14%] right-[4%] bottom-7 top-0 pointer-events-none z-[20] flex items-center justify-center">
             <div
-              className="relative w-[240px] h-[240px]"
+              className="relative w-[62%] max-w-[240px] aspect-square"
               style={{
                 animation: characterState === "idle" ? "sofaBreathe 3.6s ease-in-out infinite" : "none",
               }}
@@ -1677,7 +1691,7 @@ export function SofaSection() {
             </div>
           </div>
 
-          {/* Draggable & Throwable Pillow 1 (Mobile) */}
+          {/* Draggable & Throwable Pillow 1 (Mobile — seated on sofa mattress) */}
           <div
             role="button"
             tabIndex={0}
@@ -1689,10 +1703,10 @@ export function SofaSection() {
             onPointerCancel={(e) => endMobileDrag("p1", e)}
             className="absolute z-[30] cursor-grab active:cursor-grabbing focus:outline-none"
             style={{
-              left: "14%",
-              bottom: "22%",
-              width: "28%",
-              height: "28%",
+              left: "20.5%",
+              bottom: "33.5%",
+              width: "21%",
+              height: "21%",
               zIndex: mActiveDragging === "p1" ? 40 : 30,
               touchAction: "none",
               transform: `translate3d(${mP1State.x}px, ${mP1State.y}px, 0px) rotate(${mP1State.rotation}deg)`,
@@ -1707,7 +1721,7 @@ export function SofaSection() {
             />
           </div>
 
-          {/* Draggable & Throwable Pillow 2 (Mobile) */}
+          {/* Draggable & Throwable Pillow 2 (Mobile — seated on sofa mattress) */}
           <div
             role="button"
             tabIndex={0}
@@ -1719,10 +1733,10 @@ export function SofaSection() {
             onPointerCancel={(e) => endMobileDrag("p2", e)}
             className="absolute z-[30] cursor-grab active:cursor-grabbing focus:outline-none"
             style={{
-              right: "14%",
-              bottom: "22%",
-              width: "28%",
-              height: "28%",
+              right: "12.5%",
+              bottom: "33.5%",
+              width: "20%",
+              height: "20%",
               zIndex: mActiveDragging === "p2" ? 40 : 30,
               touchAction: "none",
               transform: `translate3d(${mP2State.x}px, ${mP2State.y}px, 0px) rotate(${mP2State.rotation}deg)`,
@@ -1738,13 +1752,13 @@ export function SofaSection() {
           </div>
         </div>
 
-        {/* Mobile Navigation Controls */}
-        <div className="relative z-30 w-full flex items-center justify-between px-2 pt-3 pb-2">
+        {/* Mobile Navigation Controls (>= 44px touch targets) */}
+        <div className="relative z-30 w-full max-w-[440px] mx-auto flex items-center justify-between gap-2 px-1 pt-1">
           <button
             type="button"
             onClick={handlePreviousNavigation}
             aria-label="Go to Welcome page"
-            className={`px-4 py-2 bg-[#F6ECD9] text-[#3D2619] font-mono text-xs font-bold rounded-sm border border-[#D9C4A6] shadow-md flex items-center gap-1.5 active:scale-95 transition-transform ${isMessy ? "opacity-80 border-red-400" : ""
+            className={`min-h-[44px] px-4 py-2.5 bg-[#F6ECD9] text-[#3D2619] font-mono text-xs font-bold rounded-lg border border-[#D9C4A6] shadow-md flex items-center gap-1.5 active:scale-95 transition-transform ${isMessy ? "opacity-85 border-red-400" : ""
               }`}
           >
             <span>← Welcome</span>
@@ -1755,7 +1769,7 @@ export function SofaSection() {
             type="button"
             onClick={handleNextNavigation}
             aria-label="Continue exploring NSC website"
-            className={`px-4 py-2 bg-[#F6ECD9] text-[#3D2619] font-mono text-xs font-bold rounded-sm border border-[#D9C4A6] shadow-md flex items-center gap-1.5 active:scale-95 transition-transform ${isMessy ? "opacity-80 border-red-400" : ""
+            className={`min-h-[44px] px-4 py-2.5 bg-[#F6ECD9] text-[#3D2619] font-mono text-xs font-bold rounded-lg border border-[#D9C4A6] shadow-md flex items-center gap-1.5 active:scale-95 transition-transform ${isMessy ? "opacity-85 border-red-400" : ""
               }`}
           >
             <span>Explore More →</span>

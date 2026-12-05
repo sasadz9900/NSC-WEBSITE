@@ -533,7 +533,7 @@ export function BreakTimeSection() {
       {/* ========================================================= */}
       {/* MOBILE LAYOUT (< md / 768px): Dedicated Scrapbook Layout  */}
       {/* ========================================================= */}
-      <div className="relative md:hidden w-full min-h-[max(100dvh,800px)] flex flex-col justify-between overflow-hidden pt-[76px] pb-8 px-4 bg-[#0A1A10] select-none">
+      <div className="relative md:hidden w-full flex flex-col gap-4 overflow-hidden pt-[76px] pb-12 px-4 bg-[#0A1A10] select-none">
         {/* Top torn kraft paper border */}
         <div className="pointer-events-none absolute top-0 left-0 right-0 h-10 overflow-hidden z-10">
           <Image
@@ -549,7 +549,7 @@ export function BreakTimeSection() {
         <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#0F2918] via-[#091D11] to-[#051109]" />
 
         {/* Content Container */}
-        <div className="relative z-10 flex flex-col items-center gap-3 pt-1">
+        <div className="relative z-10 flex flex-col items-center gap-3.5 pt-1">
           {/* Mobile Scrapbook Title Header */}
           <div className="relative bg-[#FFFDF5] text-stone-900 px-6 py-2.5 rounded-xl border border-[#D5C2A5] shadow-[0_6px_16px_rgba(0,0,0,0.4)] text-center">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-red-600 shadow border border-red-300" />
@@ -592,44 +592,51 @@ export function BreakTimeSection() {
               />
             </div>
 
-            {/* Mobile Lamp Tap Hotspot */}
+            {/* Mobile Lamp Tap Hotspot (>= 44x44px hit target + visible indicator pin) */}
             <button
               type="button"
               onClick={handleLampToggle}
               aria-label={isLampOn ? "Turn lamp off" : "Turn lamp on"}
-              className="absolute z-20 cursor-pointer focus:outline-none select-none bg-transparent active:outline-none"
+              aria-pressed={isLampOn}
+              className="absolute z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 select-none bg-transparent flex items-center justify-center rounded-full min-w-[44px] min-h-[44px]"
               style={{
-                left: "42.0%",
-                top: "0.0%",
+                left: "41.5%",
+                top: "1.0%",
                 width: "20.0%",
                 height: "30.0%",
                 WebkitTapHighlightColor: "transparent",
                 touchAction: "manipulation",
               }}
-            />
+            >
+              <span
+                className={`w-3 h-3 rounded-full border border-white shadow ${isLampOn ? "bg-amber-300" : "bg-stone-400"} ${prefersReducedMotion ? "" : "animate-pulse"}`}
+              />
+            </button>
 
             {/* Mobile Coffee Cup Tap Hotspot */}
             <button
               type="button"
               onClick={() => handleTargetClick("cup")}
               aria-label="Tap coffee cup to see rule"
-              className="absolute z-20 cursor-pointer focus:outline-none select-none bg-transparent active:outline-none"
+              className="absolute z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 select-none bg-transparent flex items-center justify-center rounded-full min-w-[44px] min-h-[44px] -translate-x-1/2 -translate-y-1/2"
               style={{
-                left: WARNING_TARGETS.cup.mobile.left,
-                top: WARNING_TARGETS.cup.mobile.top,
-                width: WARNING_TARGETS.cup.mobile.width,
-                height: WARNING_TARGETS.cup.mobile.height,
+                left: "47.5%",
+                top: "81.0%",
                 WebkitTapHighlightColor: "transparent",
                 touchAction: "manipulation",
               }}
-            />
+            >
+              <span
+                className={`w-3 h-3 rounded-full border border-white shadow ${activeWarning?.targetKey === "cup" ? "bg-rose-400 scale-125" : "bg-amber-300/90"} ${prefersReducedMotion ? "" : "animate-pulse"}`}
+              />
+            </button>
 
             {/* Mobile Coffee Machine Tap Hotspot */}
             <button
               type="button"
               onClick={() => handleTargetClick("clatronic")}
               aria-label="Tap coffee machine to see rule"
-              className="absolute z-20 cursor-pointer focus:outline-none select-none bg-transparent active:outline-none"
+              className="absolute z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 select-none bg-transparent flex items-center justify-center rounded-full min-w-[44px] min-h-[44px]"
               style={{
                 left: WARNING_TARGETS.clatronic.mobile.left,
                 top: WARNING_TARGETS.clatronic.mobile.top,
@@ -638,14 +645,18 @@ export function BreakTimeSection() {
                 WebkitTapHighlightColor: "transparent",
                 touchAction: "manipulation",
               }}
-            />
+            >
+              <span
+                className={`w-3 h-3 rounded-full border border-white shadow ${activeWarning?.targetKey === "clatronic" ? "bg-rose-400 scale-125" : "bg-amber-300/90"} ${prefersReducedMotion ? "" : "animate-pulse"}`}
+              />
+            </button>
 
             {/* Mobile Microwave Tap Hotspot */}
             <button
               type="button"
               onClick={() => handleTargetClick("microwave")}
               aria-label="Tap microwave to see rule"
-              className="absolute z-20 cursor-pointer focus:outline-none select-none bg-transparent active:outline-none"
+              className="absolute z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 select-none bg-transparent flex items-center justify-center rounded-full min-w-[44px] min-h-[44px]"
               style={{
                 left: WARNING_TARGETS.microwave.mobile.left,
                 top: WARNING_TARGETS.microwave.mobile.top,
@@ -654,14 +665,18 @@ export function BreakTimeSection() {
                 WebkitTapHighlightColor: "transparent",
                 touchAction: "manipulation",
               }}
-            />
+            >
+              <span
+                className={`w-3 h-3 rounded-full border border-white shadow ${activeWarning?.targetKey === "microwave" ? "bg-rose-400 scale-125" : "bg-amber-300/90"} ${prefersReducedMotion ? "" : "animate-pulse"}`}
+              />
+            </button>
 
             {/* Mobile Cookie Jars Tap Hotspot */}
             <button
               type="button"
               onClick={() => handleTargetClick("jars")}
               aria-label="Tap cookie jars to see rule"
-              className="absolute z-20 cursor-pointer focus:outline-none select-none bg-transparent active:outline-none"
+              className="absolute z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 select-none bg-transparent flex items-center justify-center rounded-full min-w-[44px] min-h-[44px]"
               style={{
                 left: WARNING_TARGETS.jars.mobile.left,
                 top: WARNING_TARGETS.jars.mobile.top,
@@ -670,11 +685,53 @@ export function BreakTimeSection() {
                 WebkitTapHighlightColor: "transparent",
                 touchAction: "manipulation",
               }}
-            />
+            >
+              <span
+                className={`w-3 h-3 rounded-full border border-white shadow ${activeWarning?.targetKey === "jars" ? "bg-rose-400 scale-125" : "bg-amber-300/90"} ${prefersReducedMotion ? "" : "animate-pulse"}`}
+              />
+            </button>
           </div>
 
-          {/* Quick Tap Helper Label / Active Warning Scrapbook Notification Slot (min-h-[76px] prevents layout shifts) */}
-          <div className="relative z-20 w-full max-w-[420px] min-h-[76px] flex items-center justify-center">
+          {/* Mobile Quick Explore Interactive Chips (>= 44px each, clear discovery) */}
+          <div className="relative z-20 w-full max-w-[420px] flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={handleLampToggle}
+              aria-pressed={isLampOn}
+              className={`min-h-[44px] px-3 py-2 rounded-xl border text-[12px] font-mono font-bold shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 ${isLampOn
+                ? "bg-[#FCEFD5] text-[#2B1D12] border-[#D5B582]"
+                : "bg-[#11331F] text-[#FCEFD5] border-[#F3DFBC]/35"
+                }`}
+            >
+              <span aria-hidden="true">{isLampOn ? "💡" : "🌙"}</span>
+              <span>{isLampOn ? "Lamp On" : "Lamp Off"}</span>
+            </button>
+            {[
+              { id: "cup", icon: "☕", label: "Coffee Cup" },
+              { id: "clatronic", icon: "🧋", label: "Brewer" },
+              { id: "microwave", icon: "🍲", label: "Microwave" },
+              { id: "jars", icon: "🍪", label: "Jars" },
+            ].map((item) => {
+              const isSelected = activeWarning?.targetKey === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleTargetClick(item.id)}
+                  className={`min-h-[44px] px-3 py-2 rounded-xl border text-[12px] font-mono font-bold shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 ${isSelected
+                    ? "bg-[#FDF0ED] text-[#8E2220] border-[#D95C4C] ring-2 ring-[#FDE08D]/60"
+                    : "bg-[#133A22]/90 hover:bg-[#194A2C] text-[#FCEFD5] border-[#F3DFBC]/30"
+                    }`}
+                >
+                  <span aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick Tap Helper Label / Active Warning Scrapbook Notification Slot */}
+          <div className="relative z-20 w-full max-w-[420px] min-h-[72px] flex items-center justify-center">
             {activeWarning ? (
               <div
                 role="alert"
@@ -684,16 +741,7 @@ export function BreakTimeSection() {
                 onClick={handleDismissWarning}
                 style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}
               >
-                <div className="relative bg-[#FFFDF5] text-stone-900 px-4 py-2.5 rounded-xl border-2 border-[#EADBB8] shadow-[0_8px_20px_rgba(0,0,0,0.5)] text-center font-mono">
-                  {/* Pointer directed up toward the scene card */}
-                  <div
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-0 h-0"
-                    style={{
-                      borderLeft: "8px solid transparent",
-                      borderRight: "8px solid transparent",
-                      borderBottom: "10px solid #FFFDF5",
-                    }}
-                  />
+                <div className="relative bg-[#FFFDF5] text-stone-900 px-4 py-3 rounded-xl border-2 border-[#EADBB8] shadow-[0_8px_20px_rgba(0,0,0,0.5)] text-center font-mono">
                   <div className="absolute -top-2 left-6 w-3 h-3 rounded-full bg-red-600 shadow border border-red-300" />
                   <p className="font-bold text-xs text-stone-900 leading-tight">
                     {activeWarning.title}
@@ -704,8 +752,8 @@ export function BreakTimeSection() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-center gap-1.5 text-xs font-mono text-emerald-200/90 tracking-wide py-2">
-                <span>Tap food, drinks, or the lamp to explore! ☕</span>
+              <div className="flex items-center justify-center gap-1.5 text-xs font-mono text-emerald-200/90 tracking-wide text-center px-2">
+                <span>Tap any glowing item above or a chip to test Club Rule No. 02!</span>
               </div>
             )}
           </div>
@@ -732,13 +780,13 @@ export function BreakTimeSection() {
           </div>
         </div>
 
-        {/* Mobile Navigation Button */}
-        <div className="relative z-10 w-full flex justify-center pt-2">
+        {/* Mobile Navigation Button (>= 44px touch target) */}
+        <div className="relative z-10 w-full flex justify-center pt-1">
           <button
             type="button"
             onClick={handleBackToSofa}
             aria-label="Return to The Sofa"
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#F4EBD9] hover:bg-[#EBDDC5] text-stone-900 rounded-lg shadow-md border border-[#D5C2A5] font-mono text-xs uppercase tracking-wider font-bold active:scale-95 transition-transform"
+            className="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-[#F4EBD9] hover:bg-[#EBDDC5] text-stone-900 rounded-lg shadow-md border border-[#D5C2A5] font-mono text-xs uppercase tracking-wider font-bold active:scale-95 transition-transform"
             style={{
               WebkitTapHighlightColor: "transparent",
               touchAction: "manipulation",

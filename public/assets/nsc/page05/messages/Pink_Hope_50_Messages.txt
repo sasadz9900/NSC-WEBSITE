@@ -1,0 +1,72 @@
+PINK HOPE — 50 MESSAGES OF HOPE
+================================
+A mixed collection of Arabic, English, and faith-inspired messages.
+Use one message at a time in the Pink Hope box. Avoid showing the same message twice in a row.
+
+ARABIC MESSAGES
+---------------
+01. أنت أقوى مما تظن، وخطوتك الصغيرة تستحق التقدير. ♡
+02. لا بأس أن تستريح؛ الراحة جزء من الطريق وليست نهاية الرحلة.
+03. وجودك مهم، وصوتك يستحق أن يُسمع.
+04. خذ الأمور يوماً بيوم، ولا تطلب من نفسك أن تنجز كل شيء الآن.
+05. حتى الأيام الهادئة التي لا تلاحظ فيها تقدماً، قد تحمل نمواً جميلاً.
+06. عامل نفسك باللطف الذي تمنحه لمن تحب.
+07. لا تقارن رحلتك برحلة أحد؛ لكل شخص توقيته وطريقه.
+08. أنت لا تحتاج أن تكون مثالياً حتى تكون رائعاً.
+09. امنح نفسك فرصة أخرى؛ ما زال بإمكانك المحاولة.
+10. ابتسامتك الصغيرة قد تكون بداية يوم أجمل.
+11. لا تجعل لحظة صعبة تختصر حكايتك كلها.
+12. أحلامك تستحق الصبر، وأنت تستحق أن تؤمن بها.
+13. اطلب المساندة عندما تحتاجها؛ القوة ليست في حمل كل شيء وحدك.
+14. تذكّر كم مرة تجاوزت أموراً ظننت أنها لن تمر.
+15. خطوة واحدة صادقة أفضل من انتظار اللحظة المثالية.
+16. أنت تستحق الاحترام والراحة والكلام الطيب.
+17. لا بأس أن تبدأ من جديد، فالبدايات ليست عيباً.
+18. كن فخوراً بنفسك، حتى على الأشياء الصغيرة التي لا يراها الآخرون.
+
+ENGLISH MESSAGES
+----------------
+19. You are stronger than you think. Keep going, one step at a time. ♡
+20. Your presence makes a difference.
+21. Small steps still move you forward.
+22. You deserve kindness, especially from yourself.
+23. Rest is part of the journey. You do not have to earn it.
+24. Your story is still being written. There is room for better days.
+25. You do not have to have everything figured out today.
+26. Be proud of how far you have come.
+27. A difficult moment does not define your whole life.
+28. Your voice matters. Your feelings matter. You matter.
+29. Give yourself permission to begin again.
+30. Progress can be quiet. Keep trusting your pace.
+31. You are allowed to ask for help and lean on others.
+32. There is courage in trying again.
+33. One gentle thought can change the way you meet the day.
+
+FAITH & SPIRITUAL REMINDERS
+---------------------------
+34. الله لطيف بعباده؛ خذ بالأسباب، واستودع قلبك عنده. ♡
+35. اللهم اشرح صدري، ويسّر أمري، واملأ قلبي طمأنينة.
+36. لا تنسَ أن تدعو لنفسك كما تدعو لمن تحب.
+37. حين يضيق الطريق، اسأل الله العون وامضِ بما تستطيع.
+38. اللهم ارزقني قلباً مطمئناً، ونفساً راضية، وأياماً فيها خير.
+39. توكّل على الله، وخذ بالأسباب، ولا تقسُ على نفسك.
+40. قد يتأخر ما تتمناه، لكن لا تتوقف عن السعي والدعاء.
+41. يا رب، اجعل بعد التعب راحة، وبعد الحيرة هداية، وبعد الصبر فرجاً.
+42. اذكر الله حين تفرح، وحين تتعب، وفي كل وقت تحتاج فيه إلى السكينة.
+43. اللهم اجعل في قلبي نوراً، وفي طريقي خيراً، وفي أيامي بركة.
+44. لا تيأس من رحمة الله؛ واصل الدعاء والعمل بما تستطيع.
+45. اللهم قوّني حين أضعف، واهدني حين أحتار، وطمئن قلبي حين أقلق.
+46. ما دمت تسعى وتستعين بالله، فلا تحتقر أي خطوة صالحة.
+47. اللهم ارزق كل قلب متعب سكينة، وكل مهموم فرجاً، وكل محتاج عوناً.
+48. اجعل لك وقتاً للامتنان؛ فحتى النعم الصغيرة تستحق الحمد.
+49. يا رب، دلّني على الخير، واصرف عني ما يؤذيني، واكتب لي الطمأنينة.
+50. سل الله الخير، واسعَ إليه بقلب متفائل ونية طيبة. ♡
+
+IMPLEMENTATION NOTES
+--------------------
+- Total: 50 messages.
+- Languages: Arabic and English, plus faith-inspired reminders and short duas.
+- Display each message as written; preserve Arabic direction (RTL) and English direction (LTR).
+- Randomly select a message and avoid repeating the immediately previous one.
+- Keep the message text separate from the paper artwork so it can be rendered dynamically.
+- These faith-inspired lines are original reminders and supplications, not quoted Quranic verses or Hadith.

@@ -44,6 +44,10 @@ model Application {
   rejectionReason      String?
   internalNotes        String?
   departmentsFormatted String?   // Cache of selected department names for quick search
+  sheetSyncStatus      String    @default("PENDING") // PENDING, SYNCED, FAILED
+  sheetSyncedAt        DateTime?
+  sheetSyncError       String?   // Sanitized sync failure summary (never contains secrets/URLs)
+  sheetSyncAttempts    Int       @default(0)
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
@@ -56,6 +60,7 @@ model Application {
   @@index([email])
   @@index([phone])
   @@index([status])
+  @@index([sheetSyncStatus])
   @@index([submittedAt])
 }
 

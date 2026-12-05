@@ -99,8 +99,8 @@ export function NscMemberCard({
           }}
         >
           {/* Left: NSC Logo + Club Name */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+            <div className="relative w-7 h-7 sm:w-9 sm:h-9 shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
               <Image
                 src="/assets/nsc/nsc-logo.png"
                 alt="NSC Logo"
@@ -108,21 +108,21 @@ export function NscMemberCard({
                 className="object-contain"
               />
             </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-serif font-black text-xs sm:text-sm text-[#F7E7CE] tracking-wider uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-1 min-w-0">
+                <span className="font-serif font-black text-[11px] min-[380px]:text-xs sm:text-sm text-[#F7E7CE] tracking-wide uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] truncate">
                   Natural Sciences Club
                 </span>
-                <span className="text-[10px] text-[#E5C378]">🌿</span>
+                <span className="text-[10px] text-[#E5C378] shrink-0" aria-hidden="true">🌿</span>
               </div>
-              <span className="text-[8.5px] sm:text-[9.5px] font-medium text-[#C8D9CD] tracking-normal leading-tight">
+              <span className="text-[8.5px] sm:text-[9.5px] font-medium text-[#C8D9CD] tracking-normal leading-tight truncate">
                 Saad Dahlab University — Blida 1
               </span>
             </div>
           </div>
 
           {/* Right: Official Member Badge Pill */}
-          <div className="flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-full bg-[#FAF5EB]/10 border border-[#D4AF37]/60 text-[9px] sm:text-[10px] font-bold text-[#FDF8EE] tracking-tight backdrop-blur-xs">
+          <div className="shrink-0 flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-full bg-[#FAF5EB]/10 border border-[#D4AF37]/60 text-[8.5px] sm:text-[10px] font-bold text-[#FDF8EE] tracking-tight whitespace-nowrap backdrop-blur-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>OFFICIAL MEMBER</span>
           </div>
@@ -227,10 +227,10 @@ export function NscMemberCard({
           </div>
 
           {/* Bottom Security & Authenticity Bar */}
-          <div className="mt-3 pt-2 border-t border-[#DCCBB1] flex items-center justify-between text-stone-600">
+          <div className="mt-3 pt-2 border-t border-[#DCCBB1] flex flex-wrap items-center justify-between gap-2 text-stone-600">
             {/* Barcode & Number */}
-            <div className="flex flex-col">
-              <div className="flex items-center gap-0.5 tracking-tight font-mono text-[14px] sm:text-[16px] leading-none text-stone-800 select-none">
+            <div className="flex flex-col shrink-0">
+              <div className="flex items-center gap-0.5 tracking-tight font-mono text-[11px] min-[380px]:text-[13px] sm:text-[16px] leading-none text-stone-800 select-none">
                 <span>||||</span>
                 <span>|</span>
                 <span>|||</span>
@@ -241,25 +241,25 @@ export function NscMemberCard({
                 <span>|</span>
                 <span>|||</span>
               </div>
-              <span className="text-[7.5px] font-mono text-stone-500 tracking-wider">
+              <span className="text-[7px] sm:text-[7.5px] font-mono text-stone-500 tracking-wider">
                 NSC-MEMBERSHIP-SYSTEM
               </span>
             </div>
 
             {/* Club Signature */}
-            <div className="flex flex-col items-center">
-              <span className="font-handwriting text-sm sm:text-base text-[#123860] leading-none -rotate-2 select-none">
+            <div className="flex flex-col items-center shrink-0">
+              <span className="font-handwriting text-xs sm:text-base text-[#123860] leading-none -rotate-2 select-none">
                 President Bureau
               </span>
-              <span className="text-[7.5px] font-semibold text-stone-500 uppercase tracking-wider">
+              <span className="text-[7px] sm:text-[7.5px] font-semibold text-stone-500 uppercase tracking-wider">
                 Official Signature
               </span>
             </div>
 
             {/* Gold Hologram Stamp */}
-            <div className="flex items-center gap-1 px-2 py-1 rounded bg-[#EFE4D2] border border-[#C5A059]/70 text-[#4A3215]">
+            <div className="hidden min-[350px]:flex items-center gap-1 px-2 py-1 rounded bg-[#EFE4D2] border border-[#C5A059]/70 text-[#4A3215] shrink-0">
               <span className="text-xs">🏛️</span>
-              <span className="text-[8px] font-bold tracking-tight">NSC CLUB</span>
+              <span className="text-[8px] font-bold tracking-tight whitespace-nowrap">NSC CLUB</span>
             </div>
           </div>
         </div>

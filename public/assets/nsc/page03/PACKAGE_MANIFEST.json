@@ -1,0 +1,226 @@
+{
+  "name": "NSC Page 03 \u2014 The Sofa Final Asset Handoff",
+  "version": "1.0.0",
+  "file_count": 44,
+  "canvas": [
+    1671,
+    941
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 3459,
+      "sha256": "56c7a0379c4499fc9255db43587587e34d262662a8fc88f32167b51df8fa763f"
+    },
+    {
+      "path": "background/the_sofa_background_clean.png",
+      "size_bytes": 2254245,
+      "sha256": "0075fe1433077cde58ab237d2e69a0969e6c6abbfb2f55890c5d9ceb122a786a"
+    },
+    {
+      "path": "character/CHARACTER_ANIMATION_README.md",
+      "size_bytes": 2591,
+      "sha256": "ce6b19913dbcca46e2cfda663bf1f15729903204920b7b9c6e7f22ee62cc3e95"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_000.webp",
+      "size_bytes": 142662,
+      "sha256": "c7482103984e7204ec2cfc1084e794e6c799c74c9f675d2f401c9845163909a0"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_001.webp",
+      "size_bytes": 142044,
+      "sha256": "55dd46c61624fc42cfbac730456c4e49dd8e6f2a87d890139bc15807f839d0e0"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_002.webp",
+      "size_bytes": 142472,
+      "sha256": "0f7fe0432c766dd0ec8195e706e2592a3683465516f78c4fbc48b41a1335b704"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_003.webp",
+      "size_bytes": 142784,
+      "sha256": "3ef54649caa919cba95debb5ce5bd4dc3b9dc565bd543945e2be98477e10ba4d"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_004.webp",
+      "size_bytes": 149838,
+      "sha256": "5f5c4c87517cf982afaf21503cbc22ec6452995c1ffc27a92085dceb618e77a1"
+    },
+    {
+      "path": "character/animations/giving_heart/frame_005.webp",
+      "size_bytes": 148418,
+      "sha256": "fb4fd00042d721c64c381c1ced7e3197b0a5de80979ec27f13a66d1ed0a7cbd3"
+    },
+    {
+      "path": "character/animations/upset/frame_000.webp",
+      "size_bytes": 158472,
+      "sha256": "91e92021bb00cce80f3ace5b1ac6ce51c4c778eb725212fd3cc0d93acc1c0b8e"
+    },
+    {
+      "path": "character/animations/upset/frame_001.webp",
+      "size_bytes": 158580,
+      "sha256": "56ffb15bb5bd59b799145afcb5589f9b0b300338510cd3cd2e80f46de303c5f8"
+    },
+    {
+      "path": "character/animations/upset/frame_002.webp",
+      "size_bytes": 153016,
+      "sha256": "99cd69bb55fb8aa38631869efacc6b1b4dd7bd161d01c4bfc14f914a99f30ccf"
+    },
+    {
+      "path": "character/animations/upset/frame_003.webp",
+      "size_bytes": 152824,
+      "sha256": "e71b27fe8eef6b118a4dd10220687a43723c19bcd480af16eda1b8a3d0453dcb"
+    },
+    {
+      "path": "character/animations/upset/frame_004.webp",
+      "size_bytes": 162098,
+      "sha256": "6de8b603ebda6789ed6c2e59092d8df7265eb26902360b77fe3e6c4bbdb46573"
+    },
+    {
+      "path": "character/animations/upset/frame_005.webp",
+      "size_bytes": 159312,
+      "sha256": "369921b10418448a6f313a546934b237f396b6222bc916ce27697df0923862de"
+    },
+    {
+      "path": "character/animations/upset/frame_006.webp",
+      "size_bytes": 160990,
+      "sha256": "cbc04f27f646dc5fb383b236fad5499370102626db843fde02b2fefb5a52c599"
+    },
+    {
+      "path": "character/animations/upset/frame_007.webp",
+      "size_bytes": 158572,
+      "sha256": "e3fc7f690ca7ca888b164308000ab39abf3a8061dc4809ff1a19e1d525c34701"
+    },
+    {
+      "path": "character/character_animation_manifest.json",
+      "size_bytes": 7298,
+      "sha256": "6d79588e5651ffd7981a6275cb8d088343f428f4652c98aa55e12e8ba38a1f26"
+    },
+    {
+      "path": "character/previews/giving_heart_contact.jpg",
+      "size_bytes": 55417,
+      "sha256": "ccc1f092a2b9db4653f7f129076204f78e6361e92c3430fe06875988e9c02ace"
+    },
+    {
+      "path": "character/previews/giving_heart_preview.gif",
+      "size_bytes": 504090,
+      "sha256": "15240b47c86fe6902031bffe292cb65b41752d1baa945ec4316599c274d30cd0"
+    },
+    {
+      "path": "character/previews/states_contact.jpg",
+      "size_bytes": 57218,
+      "sha256": "cf252d3984dc96c60e203dbdef09feb01d59a99cd7d5abaadd23bcc0df76bf3c"
+    },
+    {
+      "path": "character/previews/upset_contact.jpg",
+      "size_bytes": 73866,
+      "sha256": "46fad138da1362de34e7629fcd11cdd4fcceeaff1552b1f4ad8bc0f35b4392f4"
+    },
+    {
+      "path": "character/previews/upset_preview.gif",
+      "size_bytes": 749998,
+      "sha256": "ff0181ca0beb976e092c42ab42efc4f33dfb03f6dd9132bc211a8a309070291b"
+    },
+    {
+      "path": "character/states/nsc_girl_sofa_giving_heart.png",
+      "size_bytes": 212269,
+      "sha256": "ef127235bcf7160e823006c824a8bc9cc09aafc0b3254a89f2e743cad82d8f22"
+    },
+    {
+      "path": "character/states/nsc_girl_sofa_idle.png",
+      "size_bytes": 212992,
+      "sha256": "70da71cf783f035b87971515d780f923a3a0876aa8e973ac845c784d5da76813"
+    },
+    {
+      "path": "character/states/nsc_girl_sofa_upset.png",
+      "size_bytes": 219708,
+      "sha256": "f53173b351657a9583de5da9be7543a8aef24e4030cb0414faf4529eeea802e7"
+    },
+    {
+      "path": "character/states/nsc_heart_reward.png",
+      "size_bytes": 220473,
+      "sha256": "29d3d8d7ac844dc844516e4c88227b78a9696a50fed8255b43ca8975b207e3af"
+    },
+    {
+      "path": "furniture/sofa_epal_base.png",
+      "size_bytes": 859498,
+      "sha256": "853435ed84298cb507a97b559cfbddb6b9617d4b09f157091c526bbbb6fd16a1"
+    },
+    {
+      "path": "guitar/GUITAR_README.md",
+      "size_bytes": 1452,
+      "sha256": "5e3313c98e93e0f21eecd7da44582d8839862d75b525947eb2a5646508a25e96"
+    },
+    {
+      "path": "guitar/guitar_manifest.json",
+      "size_bytes": 1715,
+      "sha256": "207e12b01bb84ea42ef80b2a37a5eec71556554ab5fe1cae142e9b2a1f2082ff"
+    },
+    {
+      "path": "guitar/nsc_guitar_floral_cutout.png",
+      "size_bytes": 257721,
+      "sha256": "30465855685eb4d26345b78aea54bb95f342cb9a9e28e680ebfdafbcc31092c1"
+    },
+    {
+      "path": "guitar/nsc_guitar_floral_preview.jpg",
+      "size_bytes": 40525,
+      "sha256": "a46fb8e6115ca413214e54b136c91600cf60f642b4cacd0bd26a9c3ac191bd8e"
+    },
+    {
+      "path": "guitar/nsc_guitar_single_string_pluck.mp3",
+      "size_bytes": 38913,
+      "sha256": "145781fde3312a2081ad6f5ee174693da67bfb75c2f8b799f4e4c1d8f1c5167b"
+    },
+    {
+      "path": "guitar/nsc_guitar_single_string_pluck.wav",
+      "size_bytes": 273464,
+      "sha256": "0e7bf61c5e77dc4a07ee4e3a490094407f28715f8ecd61baea9d3240e9817d8b"
+    },
+    {
+      "path": "lamp/LAMP_INTERACTION.md",
+      "size_bytes": 1511,
+      "sha256": "30563beb1302124900e04aad9de10f0a668a2687d52d1bfb33e892ac9ced4004"
+    },
+    {
+      "path": "lamp/lamp_manifest.json",
+      "size_bytes": 1444,
+      "sha256": "dfd15fcb2cdd04377c02eedb0a145472f4a79d4138cb92a9f70e83fd51663cfe"
+    },
+    {
+      "path": "pillows/pillow_01_flower_grid.png",
+      "size_bytes": 66950,
+      "sha256": "3b48437313929302b873f9730a3a2d7652dff68efaacd316c71614a66a345559"
+    },
+    {
+      "path": "pillows/pillow_02_blue_flowers.png",
+      "size_bytes": 56967,
+      "sha256": "14dbb7d6354fc8389646ef5966b00520547e3c980956f56d28587faf8bcdaf26"
+    },
+    {
+      "path": "references/original_full_scene_reference.png",
+      "size_bytes": 3511692,
+      "sha256": "5bb9a8f5f804a2cf993fbce6528fa5746b21e4b2c276ddf19ff46532a2cfe02b"
+    },
+    {
+      "path": "specs/INTERACTION_SPEC.md",
+      "size_bytes": 13286,
+      "sha256": "0648c30d39cfc92b500c4e60fd2f210d705ae65099b9493daffa776d8b301e16"
+    },
+    {
+      "path": "specs/README.md",
+      "size_bytes": 608,
+      "sha256": "4c5932ff17a2ff853fb9e80a7efb4718d439399af1a309b25f42c1b5d6ced6aa"
+    },
+    {
+      "path": "specs/interaction-spec.json",
+      "size_bytes": 8441,
+      "sha256": "577e403309e31a3dbc10e6c7775317b254b0e05cd1c12b7a18d67973050e37e1"
+    },
+    {
+      "path": "specs/page03_layout_manifest_v1_2.json",
+      "size_bytes": 2917,
+      "sha256": "be2ccc3b82c80d238ca39d86be2ca2c36b0b1bc74e96612b9b6d66b7d50ad70b"
+    }
+  ]
+}

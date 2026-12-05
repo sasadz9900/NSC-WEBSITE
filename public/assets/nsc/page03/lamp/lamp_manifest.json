@@ -1,0 +1,39 @@
+{
+  "pack": "NSC Page 03 Lamp Interaction Pack",
+  "version": "1.0",
+  "status": "Implementation-ready interaction specification; no duplicate lamp image required",
+  "source_background": "Logo-Free Cozy Sofa Scrapbook(1).png",
+  "source_dimensions": {
+    "width": 1671,
+    "height": 941
+  },
+  "lamp_is_baked_into_background": true,
+  "decision": "Keep the original lamp baked into the approved background. Do not extract or redraw it. Add a transparent accessible click target and CSS/SVG light-state overlay.",
+  "interactive_hotspot_normalized": {
+    "left": 0.525,
+    "top": 0.02,
+    "width": 0.125,
+    "height": 0.31
+  },
+  "visual_states": {
+    "on": {
+      "preserve_original_warm_bulb": "true",
+      "add_glow": "subtle warm amber radial glow around bulb"
+    },
+    "off": {
+      "dim_bulb": "use a translucent warm-dark overlay only over bulb glass",
+      "remove_glow": "fade out radial glow smoothly",
+      "preserve_shade": "true"
+    }
+  },
+  "interaction": {
+    "trigger": "click or tap",
+    "toggle": "on/off",
+    "transition_ms": 220,
+    "sound": "none",
+    "movement": "none",
+    "keyboard_accessible": true,
+    "aria_label": "Toggle the hanging lamp"
+  },
+  "responsive": "Position the hotspot relative to the background image container, not the viewport. Recalculate if the background uses cover; preserve exact alignment on mobile with a dedicated mobile composition or mapped normalized coordinates."
+}

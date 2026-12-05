@@ -1,0 +1,98 @@
+{
+  "project": "NSC Website — Page 03: The Sofa",
+  "version": "1.2.0",
+  "status": "asset package assembled; visual QA recommended before implementation",
+  "canvas": {
+    "width": 1671,
+    "height": 941,
+    "aspect_ratio": "16:9"
+  },
+  "background": {
+    "path": "background/the_sofa_background_clean.png",
+    "source_reference": "references/original_full_scene_reference.png",
+    "contains": "The Sofa title, favorite-spot note, lamp, floral guitar, paper edges and scrapbook decorations",
+    "repair_note": "The former dark rectangular removal patch was replaced with sampled wallpaper texture. Inspect at 100% zoom before final deployment; use this file rather than the old unpatched clean plate."
+  },
+  "layers": {
+    "sofa": {
+      "path": "furniture/sofa_epal_base.png",
+      "source_size": [
+        1020,
+        525
+      ],
+      "desktop_reference_box": [
+        170,
+        324,
+        1020,
+        525
+      ],
+      "z": 10
+    },
+    "pillow_01": {
+      "path": "pillows/pillow_01_flower_grid.png",
+      "home_box": [
+        300,
+        390,
+        230,
+        212
+      ],
+      "z": 30,
+      "draggable": true
+    },
+    "pillow_02": {
+      "path": "pillows/pillow_02_blue_flowers.png",
+      "home_box": [
+        847,
+        394,
+        216,
+        198
+      ],
+      "z": 30,
+      "draggable": true
+    },
+    "character_states": {
+      "idle": "character/states/nsc_girl_sofa_idle.png",
+      "upset": "character/states/nsc_girl_sofa_upset.png",
+      "giving_heart": "character/states/nsc_girl_sofa_giving_heart.png",
+      "heart_reward": "character/states/nsc_heart_reward.png",
+      "rendering": "preserve intrinsic aspect ratio; calibrate common visual bounding box against reference; do not stretch"
+    },
+    "animations": {
+      "upset": {
+        "frames": "character/animations/upset/frame_*.webp",
+        "count": 8,
+        "fps_reference": 7.14,
+        "loop": false
+      },
+      "giving_heart": {
+        "frames": "character/animations/giving_heart/frame_*.webp",
+        "count": 6,
+        "fps_reference": 8.33,
+        "loop": false
+      }
+    },
+    "guitar": {
+      "visual": "baked into background; do not overlay guitar cutout",
+      "optional_cutout": "guitar/nsc_guitar_floral_cutout.png",
+      "sound": "guitar/nsc_guitar_single_string_pluck.mp3",
+      "hit_area_reference": [
+        22,
+        535,
+        172,
+        350
+      ]
+    },
+    "lamp": {
+      "visual": "baked into background; do not overlay another lamp",
+      "interaction": "toggle warm radial glow and bulb dim overlay only",
+      "hit_area_percent": {
+        "left": 52.5,
+        "top": 2,
+        "width": 12.5,
+        "height": 31
+      }
+    }
+  },
+  "interaction_spec": "specs/INTERACTION_SPEC.md",
+  "responsive": "Desktop composition based on 1671x941 reference; mobile must be independently composed and preserve full interactive scene."
+}

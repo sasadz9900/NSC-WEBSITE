@@ -1,0 +1,50 @@
+{
+  "package": "NSC Page 03 Guitar Interaction Assets",
+  "version": "1.0",
+  "assets": {
+    "nsc_guitar_floral_cutout.png": {
+      "type": "image/png",
+      "dimensions": [
+        216,
+        521
+      ],
+      "alpha_channel": true,
+      "alpha_transparent_pixels": 58838,
+      "alpha_semi_transparent_pixels": 9063,
+      "description": "Extracted floral-decorated cream guitar cutout from the approved The Sofa reference. Attached flowers and vines are retained as part of the decorative guitar object.",
+      "sha256": "30465855685eb4d26345b78aea54bb95f342cb9a9e28e680ebfdafbcc31092c1"
+    },
+    "nsc_guitar_floral_preview.jpg": {
+      "type": "image/jpeg",
+      "description": "Checkerboard preview of the cutout.",
+      "sha256": "a46fb8e6115ca413214e54b136c91600cf60f642b4cacd0bd26a9c3ac191bd8e"
+    },
+    "nsc_guitar_single_string_pluck.wav": {
+      "type": "audio/wav",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "bit_depth": 16,
+      "duration_seconds": 1.55,
+      "note": "Single high-E string pluck with soft acoustic-body resonance and short room reflections.",
+      "sha256": "0e7bf61c5e77dc4a07ee4e3a490094407f28715f8ecd61baea9d3240e9817d8b"
+    },
+    "nsc_guitar_single_string_pluck.mp3": {
+      "type": "audio/mpeg",
+      "bitrate_kbps": 192,
+      "sample_rate_hz": 44100,
+      "duration_seconds": 1.55,
+      "note": "Web-friendly compressed copy of the WAV sound.",
+      "sha256": "145781fde3312a2081ad6f5ee174693da67bfb75c2f8b799f4e4c1d8f1c5167b"
+    }
+  },
+  "image_alpha_audit": {
+    "has_alpha": true,
+    "transparent_pixels": 58838,
+    "opaque_pixels": 53698,
+    "semi_transparent_pixels": 9063,
+    "dimensions": [
+      216,
+      521
+    ]
+  }
+}

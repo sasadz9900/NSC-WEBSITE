@@ -111,6 +111,7 @@ export function ChromaVideoCanvas({
 
   const rafIdRef = useRef<number | null>(null);
   const isVisibleRef = useRef<boolean>(true);
+  const startLoopRef = useRef<(() => void) | null>(null);
 
   // Real-time Instrumentation Metrics
   const perfMetricsRef = useRef({
@@ -329,10 +330,14 @@ export function ChromaVideoCanvas({
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const wasVisible = isVisibleRef.current;
           isVisibleRef.current = entry.isIntersecting;
+          if (!wasVisible && entry.isIntersecting) {
+            startLoopRef.current?.();
+          }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     observer.observe(canvas);
@@ -537,14 +542,28 @@ export function ChromaVideoCanvas({
         canvas.style.transform = `perspective(1000px) rotateX(${pitchDeg.toFixed(2)}deg) translateY(${translateYPx.toFixed(1)}px)`;
       }
 
+      if (!isVisibleRef.current) {
+        rafIdRef.current = null;
+        return;
+      }
+
       rafIdRef.current = requestAnimationFrame(render);
     };
 
-    rafIdRef.current = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (rafIdRef.current !== null || !isVisibleRef.current) return;
+      lastTimestamp = performance.now();
+      rafIdRef.current = requestAnimationFrame(render);
+    };
+
+    startLoopRef.current = startLoop;
+    startLoop();
 
     return () => {
-      if (rafIdRef.current) {
+      startLoopRef.current = null;
+      if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
       }
     };
   }, [isAssetsLoaded, activeMode, getClosestDenseFrame]);
@@ -575,12 +594,12 @@ export function ChromaVideoCanvas({
       {activeMode !== "A" ? (
         <canvas
           ref={canvasRef}
-          className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${isAssetsLoaded ? "opacity-100" : "opacity-0"
+          className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,black_0%,black_91%,transparent_100%)] md:[mask-image:none] ${isAssetsLoaded ? "opacity-100" : "opacity-0"
             }`}
         />
       ) : (
         /* Condition A: Static PNG character */
-        <div className="w-full h-full flex items-center justify-center pointer-events-none">
+        <div className="w-full h-full flex items-center justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_0%,black_91%,transparent_100%)] md:[mask-image:none]">
           <Image
             src="/assets/nsc/Cardboard Robot Girl’s Journey Sign.png"
             alt="NSC Girl with Start the Journey Sign (Static Benchmark)"
@@ -594,7 +613,7 @@ export function ChromaVideoCanvas({
 
       {/* Instant Fallback Cutout (While assets load or on Condition A) */}
       {!isAssetsLoaded && activeMode !== "A" && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_0%,black_91%,transparent_100%)] md:[mask-image:none]">
           <Image
             src="/assets/nsc/Cardboard Robot Girl’s Journey Sign.png"
             alt="NSC Girl with Start the Journey Sign"

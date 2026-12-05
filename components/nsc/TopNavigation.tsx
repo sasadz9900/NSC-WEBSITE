@@ -9,6 +9,7 @@ export interface NavItem {
   id: string;
   targetId: string;
   label: string;
+  shortDesc: string;
   order: number;
   iconSrc: string;
   width: number;
@@ -16,11 +17,12 @@ export interface NavItem {
   ariaLabel: string;
 }
 
-const NAV_ITEMS: NavItem[] = [
+export const NAV_ITEMS: NavItem[] = [
   {
     id: "start-here",
     targetId: "hero",
     label: "Start Here",
+    shortDesc: "Intro & Robot Girl",
     order: 1,
     iconSrc: "/assets/nsc/navigation/icons/01_start-here.png",
     width: 384,
@@ -31,6 +33,7 @@ const NAV_ITEMS: NavItem[] = [
     id: "welcome",
     targetId: "welcome",
     label: "Welcome",
+    shortDesc: "Club Greeting",
     order: 2,
     iconSrc: "/assets/nsc/navigation/icons/02_welcome.png",
     width: 421,
@@ -41,6 +44,7 @@ const NAV_ITEMS: NavItem[] = [
     id: "sofa",
     targetId: "sofa",
     label: "The Sofa",
+    shortDesc: "Interactive Room",
     order: 3,
     iconSrc: "/assets/nsc/navigation/icons/03_the-sofa.png",
     width: 400,
@@ -51,6 +55,7 @@ const NAV_ITEMS: NavItem[] = [
     id: "break-time",
     targetId: "break-time",
     label: "The Break Time",
+    shortDesc: "Rule No. 02 & Corner",
     order: 4,
     iconSrc: "/assets/nsc/navigation/icons/04_break-time.png",
     width: 436,
@@ -61,6 +66,7 @@ const NAV_ITEMS: NavItem[] = [
     id: "pink-hope",
     targetId: "pink-hope",
     label: "Pink Hope",
+    shortDesc: "Messages of Support",
     order: 5,
     iconSrc: "/assets/nsc/navigation/icons/05_pink-hope.png",
     width: 391,
@@ -71,6 +77,7 @@ const NAV_ITEMS: NavItem[] = [
     id: "achievements",
     targetId: "our-achievements",
     label: "Our Achievements",
+    shortDesc: "Certificates & Awards",
     order: 6,
     iconSrc: "/assets/nsc/navigation/icons/06_our-achievements.png",
     width: 1024,
@@ -79,7 +86,7 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-const SECTION_MAPPINGS: { navId: string; elementIds: string[] }[] = [
+export const SECTION_MAPPINGS: { navId: string; elementIds: string[] }[] = [
   { navId: "achievements", elementIds: ["our-achievements", "achievements"] },
   { navId: "pink-hope", elementIds: ["pink-hope"] },
   { navId: "break-time", elementIds: ["break-time"] },
@@ -88,7 +95,7 @@ const SECTION_MAPPINGS: { navId: string; elementIds: string[] }[] = [
   { navId: "start-here", elementIds: ["start-here", "hero"] },
 ];
 
-export function TopNavigation() {
+export function useNscSectionNavigation(enabled = true) {
   const [activeSection, setActiveSection] = useState<string>("start-here");
   const [clickedId, setClickedId] = useState<string | null>(null);
   const [blockedNavId, setBlockedNavId] = useState<string | null>(null);
@@ -105,17 +112,14 @@ export function TopNavigation() {
     }
   }, []);
 
-  // Synchronize active section based on scroll position & IntersectionObserver (on root page "/")
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!enabled || typeof window === "undefined") return;
 
-    // On secondary routes like /join or /be-a-member, don't highlight a homepage section as active
     if (window.location.pathname !== "/") {
       updateActiveSection("");
       return;
     }
 
-    // 1. Handle initial hash on mount with smooth scroll animation
     const initialHash = window.location.hash.replace(/^#/, "");
     if (initialHash) {
       const match = SECTION_MAPPINGS.find(
@@ -123,7 +127,6 @@ export function TopNavigation() {
       );
       if (match) {
         updateActiveSection(match.navId);
-        // Align cleanly after hydration layout settles with a smooth scroll animation
         setTimeout(() => {
           isProgrammaticScrollRef.current = true;
           smoothScrollTo(match.elementIds[0], {
@@ -138,7 +141,6 @@ export function TopNavigation() {
       }
     }
 
-    // Global programmatic scroll listener to pause observer during any smooth scroll
     const onScrollStart = () => {
       isProgrammaticScrollRef.current = true;
     };
@@ -148,7 +150,6 @@ export function TopNavigation() {
     window.addEventListener("nsc:scroll-start", onScrollStart);
     window.addEventListener("nsc:scroll-end", onScrollEnd);
 
-    // 2. Single IntersectionObserver tracking the currently centered/top-visible section
     const observer = new IntersectionObserver(
       (entries) => {
         if (isProgrammaticScrollRef.current) return;
@@ -186,7 +187,6 @@ export function TopNavigation() {
       }
     });
 
-    // 3. Top/Bottom boundary fallback
     const handleScrollBoundary = () => {
       if (isProgrammaticScrollRef.current) return;
 
@@ -212,7 +212,6 @@ export function TopNavigation() {
 
     window.addEventListener("scroll", handleScrollBoundary, { passive: true });
 
-    // 4. Browser Back/Forward hash changes
     const handlePopState = () => {
       if (isSofaMessy()) {
         window.history.replaceState(null, "", "#sofa");
@@ -262,12 +261,14 @@ export function TopNavigation() {
       window.removeEventListener("nsc:scroll-start", onScrollStart);
       window.removeEventListener("nsc:scroll-end", onScrollEnd);
     };
-  }, [updateActiveSection]);
+  }, [enabled, updateActiveSection]);
 
-  // Click-to-scroll handler on "/" or route back to "/#id" from "/join"
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
-      // If the sofa scene is messy, prevent navigating to any section other than the sofa itself
+  const navigateToItem = useCallback(
+    (
+      e: React.MouseEvent<HTMLAnchorElement>,
+      item: NavItem,
+      onBeforeScroll?: () => void
+    ): boolean => {
       if (isSofaMessy() && item.id !== "sofa") {
         e.preventDefault();
         e.stopPropagation();
@@ -275,14 +276,16 @@ export function TopNavigation() {
         if (blockedTimeoutRef.current) clearTimeout(blockedTimeoutRef.current);
         blockedTimeoutRef.current = setTimeout(() => setBlockedNavId(null), 700);
         triggerSofaNavWarning();
-        return;
+        return false;
       }
 
       if (typeof window !== "undefined" && window.location.pathname !== "/") {
-        return; // Let Link / anchor navigate to "/#item.id"
+        onBeforeScroll?.();
+        return true; // Allow Link/anchor route navigation to "/#item.id"
       }
 
       e.preventDefault();
+      onBeforeScroll?.();
 
       setClickedId(item.id);
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
@@ -293,16 +296,53 @@ export function TopNavigation() {
 
       window.history.pushState(null, "", `#${item.id}`);
 
-      smoothScrollTo(item.targetId || item.id, {
-        onComplete: () => {
-          isProgrammaticScrollRef.current = false;
-        },
-        onCancel: () => {
-          isProgrammaticScrollRef.current = false;
-        },
+      requestAnimationFrame(() => {
+        smoothScrollTo(item.targetId || item.id, {
+          onComplete: () => {
+            isProgrammaticScrollRef.current = false;
+          },
+          onCancel: () => {
+            isProgrammaticScrollRef.current = false;
+          },
+        });
       });
+
+      return true;
     },
     [updateActiveSection]
+  );
+
+  return {
+    activeSection,
+    clickedId,
+    blockedNavId,
+    navigateToItem,
+  };
+}
+
+interface TopNavigationProps {
+  activeSection?: string;
+  clickedId?: string | null;
+  blockedNavId?: string | null;
+  onItemClick?: (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => void;
+}
+
+export function TopNavigation(props: TopNavigationProps = {}) {
+  const hasExternalController = Boolean(props.onItemClick);
+  const internalNav = useNscSectionNavigation(!hasExternalController);
+  const activeSection = props.activeSection ?? internalNav.activeSection;
+  const clickedId = props.clickedId ?? internalNav.clickedId;
+  const blockedNavId = props.blockedNavId ?? internalNav.blockedNavId;
+
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+      if (props.onItemClick) {
+        props.onItemClick(e, item);
+      } else {
+        internalNav.navigateToItem(e, item);
+      }
+    },
+    [props, internalNav]
   );
 
   return (
@@ -312,11 +352,12 @@ export function TopNavigation() {
       className="w-full flex items-center justify-center select-none"
     >
       {/* 
-        Center group: 6 enlarged navigation sticker icons in ONE horizontal row
+        Desktop Center Group: 6 handcrafted navigation sticker icons in ONE horizontal row
         - Keeps original transparent PNG aspect ratios with object-contain
-        - Responsive spacing ensures zero overlap with Logo or Join Us at all widths
+        - Responsive sizing at md (768px) guarantees zero horizontal scroll overflow on tablets
+        - Standard desktop (lg/xl) stays 100% preserved
       */}
-      <div className="flex items-center justify-center py-0.5 px-0.5 sm:px-1 gap-0.5 sm:gap-2 md:gap-2.5 lg:gap-3.5 xl:gap-4.5 flex-nowrap max-w-full overflow-x-auto no-scrollbar touch-pan-x">
+      <div className="flex items-center justify-center py-0.5 px-1 md:gap-1.5 lg:gap-3.5 xl:gap-4.5 flex-nowrap max-w-full">
         {NAV_ITEMS.map((item) => {
           const isActive =
             activeSection === item.id ||
@@ -348,8 +389,8 @@ export function TopNavigation() {
                   isClicked
                     ? "filter drop-shadow-[0_0_16px_rgba(255,235,130,0.95)] drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)]"
                     : isActive
-                      ? "filter drop-shadow-[0_0_14px_rgba(255,235,130,0.85)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]"
-                      : "filter drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
+                    ? "filter drop-shadow-[0_0_14px_rgba(255,235,130,0.85)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]"
+                    : "filter drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
                 }`}
               >
                 <Image
@@ -358,7 +399,7 @@ export function TopNavigation() {
                   width={item.width}
                   height={item.height}
                   priority
-                  className="h-[36px] min-[430px]:h-[42px] sm:h-[54px] md:h-[64px] lg:h-[78px] xl:h-[86px] w-auto object-contain pointer-events-none select-none transition-transform duration-300"
+                  className="md:h-[50px] lg:h-[78px] xl:h-[86px] w-auto object-contain pointer-events-none select-none transition-transform duration-300"
                 />
               </div>
 

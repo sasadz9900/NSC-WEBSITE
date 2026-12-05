@@ -1,0 +1,208 @@
+{
+  "project": "NSC Website - Page 03: The Sofa",
+  "version": "1.0.0",
+  "status": "interaction decisions locked; implementation preflight still required",
+  "scope": {
+    "page": 3,
+    "protect_pages": [1, 2],
+    "do_not_modify": ["Page 01 Hero", "Page 02 Welcome"]
+  },
+  "copy": {
+    "first_displacement": "Don't mess up our place!",
+    "navigation_blocked": "Wait! Please put the pillows back before you leave!",
+    "reward": "Thank you!"
+  },
+  "assets": {
+    "background": "background-layout/the_sofa_background_clean.png",
+    "sofa": "background-layout/sofa_base_aligned.png",
+    "pillows": [
+      {
+        "id": "pillow_01_flowerGrid",
+        "path": "background-layout/pillow_01_flowerGrid.png",
+        "home": [300, 390],
+        "size": [230, 212],
+        "z": 30
+      },
+      {
+        "id": "pillow_02_blueFlowers",
+        "path": "background-layout/pillow_02_blueFlowers.png",
+        "home": [847, 394],
+        "size": [216, 198],
+        "z": 30
+      }
+    ],
+    "character_canvas": [512, 512],
+    "character_states": {
+      "idle": "nsc_page03_animation_pack/states/nsc_girl_sofa_idle.png",
+      "upset": "nsc_page03_animation_pack/states/nsc_girl_sofa_upset.png",
+      "giving_heart": "nsc_page03_animation_pack/states/nsc_girl_sofa_giving_heart.png"
+    },
+    "heart_optional": "nsc_page03_animation_pack/states/nsc_heart_reward.png",
+    "animations": {
+      "upset": {
+        "directory": "nsc_page03_animation_pack/animations/upset/",
+        "frames": 8,
+        "duration_ms_per_frame": 140,
+        "playback": "one-shot"
+      },
+      "giving_heart": {
+        "directory": "nsc_page03_animation_pack/animations/giving_heart/",
+        "frames": 6,
+        "duration_ms_per_frame": 120,
+        "playback": "one-shot",
+        "hold_last_frame": true
+      }
+    },
+    "guitar": {
+      "illustration_is_baked_into_background": true,
+      "optional_cutout_not_to_overlay": "nsc_guitar_floral_cutout.png",
+      "audio": "nsc_guitar_single_string_pluck.mp3",
+      "duration_seconds": 1.55
+    },
+    "lamp": {
+      "illustration_is_baked_into_background": true,
+      "separate_image_required": false
+    }
+  },
+  "layout_reference": {
+    "canvas": [1671, 941],
+    "aspect_ratio": "16:9",
+    "character_anchor": {
+      "use_fixed_square_512_canvas": true,
+      "same_wrapper_for_all_states_and_frames": true,
+      "note": "Do not mix 270x440 state copies with 512x512 animation frames. Normalize to one fixed square wrapper based on the 512x512 animation package."
+    },
+    "guitar_hotspot_normalized": {
+      "left": 0.013,
+      "top": 0.569,
+      "width": 0.103,
+      "height": 0.372
+    },
+    "lamp_hotspot_normalized": {
+      "left": 0.525,
+      "top": 0.02,
+      "width": 0.125,
+      "height": 0.31
+    }
+  },
+  "pillow_rules": {
+    "draggable": true,
+    "throw_momentum": "subtle, bounded, short settle; no heavy physics engine",
+    "scene_bounds": "clamp pillows inside interactive stage",
+    "home_drop_tolerance_percent": 12,
+    "snap_to_home_on_release_in_zone": true,
+    "outside_home_zone_remains_displaced": true,
+    "pointer_capture": true,
+    "keyboard": {
+      "pick_drop": ["Space", "Enter"],
+      "move": "Arrow keys; Shift+Arrow larger step",
+      "cancel_return_home": "Escape"
+    },
+    "touch_action": "none only on pillow drag surfaces"
+  },
+  "state_machine": {
+    "initial": "idle",
+    "states": ["idle", "upset_playing", "upset_hold", "navigation_blocked", "giving_heart_playing", "thank_you_hold"],
+    "transitions": [
+      {
+        "from": "idle",
+        "when": "either pillow leaves its home zone",
+        "to": "upset_playing",
+        "actions": ["mark_scene_messy", "play_upset_once", "show_first_displacement_copy"]
+      },
+      {
+        "from": "upset_playing",
+        "when": "upset sequence completes while any pillow remains displaced",
+        "to": "upset_hold"
+      },
+      {
+        "from": ["upset_playing", "upset_hold"],
+        "when": "visitor requests in-app Previous/Next while any pillow is displaced",
+        "to": "navigation_blocked",
+        "actions": ["cancel_navigation", "show_navigation_blocked_copy", "highlight_home_zones"]
+      },
+      {
+        "from": ["upset_playing", "upset_hold", "navigation_blocked"],
+        "when": "both pillows are restored and reward has not been claimed this visit",
+        "to": "giving_heart_playing",
+        "actions": ["snap_both_pillows_home", "play_giving_heart_once", "keep_navigation_guard_until_sequence_finishes"]
+      },
+      {
+        "from": "giving_heart_playing",
+        "when": "giving sequence completes",
+        "to": "thank_you_hold",
+        "actions": ["hold_final_offered_heart_frame", "show_thank_you_copy", "mark_reward_claimed", "unlock_navigation"]
+      },
+      {
+        "from": ["upset_playing", "upset_hold", "navigation_blocked"],
+        "when": "both pillows restored after reward already claimed this visit",
+        "to": "idle",
+        "actions": ["snap_both_pillows_home", "do_not_repeat_reward"]
+      }
+    ],
+    "reset": "reset to clean idle when Page 03 is freshly entered; do not persist cushion positions across visits",
+    "reward_once_per_visit": true
+  },
+  "navigation": {
+    "block_when": "either pillow is displaced",
+    "targets": ["in-app Previous", "in-app Next", "same-site page/section navigation"],
+    "do_not_trap_browser_history": true,
+    "external_navigation": "do not hijack",
+    "unlock": "after both cushions are restored; during first reward, unlock after giving animation and Thank You presentation finish"
+  },
+  "guitar_interaction": {
+    "trigger": "direct click, tap, or keyboard activation",
+    "audio": "nsc_guitar_single_string_pluck.mp3",
+    "autoplay": false,
+    "loop": false,
+    "cooldown_ms": 200,
+    "press_tilt_degrees": 2,
+    "accessible_label": "Play one guitar string"
+  },
+  "lamp_interaction": {
+    "trigger": "click, tap, or keyboard activation",
+    "initial_state": "on",
+    "transition_ms": 220,
+    "on": "subtle amber radial glow",
+    "off": "fade glow and dim bulb glass only; preserve shade and artwork",
+    "sound": false,
+    "movement": false,
+    "accessible_label": "Toggle the hanging lamp"
+  },
+  "responsive": {
+    "desktop": "preserve 16:9 composition; normalized positions relative to background container",
+    "mobile": "dedicated responsive composition; do not shrink desktop scene to phone width",
+    "test_viewports": [[390, 844], [1440, 900]],
+    "min_hotspot_size_css_px": 44,
+    "normal_page_scroll_outside_pillows": true
+  },
+  "motion_and_audio": {
+    "playback": "requestAnimationFrame with authored frame durations",
+    "idle": "subtle CSS breathing only",
+    "prefers_reduced_motion": "disable or shorten decorative motion and use immediate state changes/fades",
+    "character_voiceover": false,
+    "guitar_only_audio": true
+  },
+  "acceptance": [
+    "No duplicate sofa, cushions, title note, guitar, or lamp artwork.",
+    "Both pillows support pointer, touch, and keyboard drag/drop.",
+    "Displaced pillows remain bounded within the scene.",
+    "First displacement triggers upset animation once and the exact message.",
+    "Previous/Next is blocked while any pillow is away from home.",
+    "Blocked navigation shows exact warning copy and highlights home zones.",
+    "Both cushions snap accurately to their individual home zones.",
+    "Giving Heart plays once, holds the final offered pose, and shows Thank you!.",
+    "Standalone heart is not overlaid on a frame that already contains a heart.",
+    "Guitar plays one pluck only after direct user activation.",
+    "Lamp toggles glow without moving or duplicating the lamp.",
+    "Mobile scrolling works outside draggable cushion surfaces.",
+    "Reduced-motion and keyboard focus behavior are verified.",
+    "Page 01 and Page 02 remain unchanged."
+  ],
+  "preflight_blockers": [
+    "Correct character-state asset paths in the consolidated package manifest; existing layout manifest paths do not match the actual ZIP paths.",
+    "Use a single 512x512 character state/frame set and one fixed wrapper to avoid size jumps; do not mix with 270x440 copies.",
+    "Repair or visually verify the dark rectangular retouch patch in the current clean-plate background, including the gaps visible through the pallet sofa.",
+    "Treat page03_layout_preview_final.jpg as a placement reference only, not as the runtime layered background."
+  ]
+}

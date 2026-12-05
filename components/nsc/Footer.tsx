@@ -69,8 +69,8 @@ export function Footer() {
       />
 
       {/* Main Three-Column Scrapbook Footer Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8 text-center md:text-left">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-8 text-center md:text-left">
           {/* ── COLUMN 1: About NSC ── */}
           <div className="flex flex-col items-center md:items-start space-y-3.5">
             <div className="inline-flex items-center gap-3 bg-[#F9F4EB] text-stone-900 px-3.5 py-2 rounded-xl border border-[#D8C7A5] shadow-[0_6px_16px_rgba(0,0,0,0.45)] rotate-[-0.8deg]">
@@ -108,15 +108,15 @@ export function Footer() {
               Explore
             </div>
 
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-2.5 text-xs sm:text-sm">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-1 text-xs sm:text-sm">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={`/#${item.id}`}
                     onClick={(e) => handleExploreClick(e, item.targetId, item.id)}
-                    className="group inline-flex items-center gap-2 text-[#F5EFE6]/85 hover:text-amber-300 transition-colors duration-200 font-medium py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded"
+                    className="group min-h-[44px] inline-flex items-center gap-2 text-[#F5EFE6]/85 hover:text-amber-300 transition-colors duration-200 font-medium px-2 -mx-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-300 group-hover:scale-125 transition-all" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-300 group-hover:scale-125 transition-all shrink-0" />
                     <span>{item.label}</span>
                   </Link>
                 </li>
@@ -140,7 +140,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Natural Sciences Club on Facebook (opens in new tab)"
-                  className="group inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="group min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <svg
                     className="w-4 h-4 text-[#1877F2] shrink-0"
@@ -159,7 +159,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Natural Sciences Club on Instagram (opens in new tab)"
-                  className="group inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="group min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <svg
                     className="w-4 h-4 text-[#E4405F] shrink-0"
@@ -178,7 +178,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Natural Sciences Club on TikTok (opens in new tab)"
-                  className="group inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="group min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F9F4EB] hover:bg-white text-stone-900 border border-[#D8C7A5] shadow-[0_4px_10px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(212,175,55,0.3)] transition-all duration-200 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <svg
                     className="w-4 h-4 text-stone-900 shrink-0"
@@ -193,12 +193,12 @@ export function Footer() {
               </div>
 
               {/* Official Email */}
-              <div className="flex items-center justify-center md:justify-start gap-2 text-xs sm:text-sm">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm">
                 <span className="text-amber-300 font-semibold">Email Us:</span>
                 <a
                   href="mailto:blidansclub@gmail.com"
                   aria-label="Send email to blidansclub@gmail.com"
-                  className="inline-flex items-center gap-1.5 text-[#F9F4EB] hover:text-amber-300 underline decoration-amber-300/40 underline-offset-4 transition-colors font-mono"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-[#F9F4EB] hover:text-amber-300 underline decoration-amber-300/40 underline-offset-4 transition-colors font-mono break-all sm:break-normal px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
                   <span>blidansclub@gmail.com</span>
@@ -207,7 +207,7 @@ export function Footer() {
             </div>
 
             {/* Find Us — Location & Address */}
-            <div className="w-full pt-3 border-t border-emerald-900/60 flex flex-col items-center md:items-start space-y-2">
+            <div className="w-full pt-3 border-t border-emerald-900/60 flex flex-col items-center md:items-start space-y-2.5">
               <h3 className="font-serif font-bold text-sm uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Find Us</span>
@@ -222,7 +222,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Natural Sciences Club location on Bing Maps (opens in new tab)"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#85192D] hover:bg-[#9F2139] text-amber-50 text-xs font-bold border border-amber-300/30 shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#85192D] hover:bg-[#9F2139] text-amber-50 text-xs font-bold border border-amber-300/30 shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>View on Map</span>

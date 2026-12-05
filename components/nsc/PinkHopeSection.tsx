@@ -431,7 +431,7 @@ export function PinkHopeSection() {
       {/* ========================================================= */}
       {/* MOBILE LAYOUT (< md / 768px): Dedicated Vertical Layout   */}
       {/* ========================================================= */}
-      <div className="relative md:hidden w-full min-h-[max(100dvh,800px)] flex flex-col justify-between overflow-hidden pt-[76px] pb-8 px-4 bg-[#0A1A10] select-none touch-manipulation">
+      <div className="relative md:hidden w-full flex flex-col gap-4 overflow-hidden pt-[76px] pb-12 px-4 bg-[#0A1A10] select-none touch-manipulation">
         {/* Top torn kraft paper border */}
         <div className="pointer-events-none absolute top-0 left-0 right-0 h-10 overflow-hidden z-10">
           <Image
@@ -447,7 +447,7 @@ export function PinkHopeSection() {
         <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#0F2918] via-[#091D11] to-[#051109]" />
 
         {/* Content Container */}
-        <div className="relative z-10 flex flex-col items-center gap-3 pt-1">
+        <div className="relative z-10 flex flex-col items-center gap-3.5 pt-1">
           {/* Mobile Scrapbook Title Header */}
           <div className="relative bg-[#FFFDF5] text-stone-900 px-6 py-2.5 rounded-xl border border-[#F3D5DF] shadow-[0_6px_16px_rgba(0,0,0,0.4)] text-center">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-pink-500 shadow border border-pink-300" />
@@ -459,9 +459,9 @@ export function PinkHopeSection() {
             </p>
           </div>
 
-          {/* Interactive Mobile Scene Card (Framed Window with Dedicated Mobile Background) */}
-          <div className="relative w-full max-w-[420px] aspect-[1080/1280] rounded-2xl overflow-hidden border-2 border-[#D5C2A5]/60 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
-            {/* Dedicated Mobile Background (1080 x 1920 WebP) */}
+          {/* Interactive Mobile Scene Card (Unobstructed Artwork Window) */}
+          <div className="relative w-full max-w-[420px] aspect-[1080/1180] rounded-2xl overflow-hidden border-2 border-[#D5C2A5]/60 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
+            {/* Dedicated Mobile Background */}
             <Image
               src="/assets/nsc/page05/backgrounds/pink-hope-mobile-background.webp"
               alt="Pink Hope Mobile Scene"
@@ -471,8 +471,17 @@ export function PinkHopeSection() {
               sizes="(max-width: 768px) 100vw, 420px"
             />
 
+            {/* Soft top & corner vignettes blend cropped wall mural edge cleanly into chalkboard */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-[#0D2B1A]/90 via-[#0D2B1A]/45 to-transparent z-[2]" />
+            <div
+              className="pointer-events-none absolute inset-0 z-[2]"
+              style={{
+                background:
+                  "radial-gradient(ellipse 52% 38% at 96% 8%, #0E2F1C 0%, #0E2F1C 58%, transparent 100%)",
+              }}
+            />
+
             {/* Mobile Tabletop Contact Shadows */}
-            {/* Contact shadow directly beneath NSC Girl feet */}
             <div
               className="pointer-events-none absolute select-none"
               style={{
@@ -486,7 +495,6 @@ export function PinkHopeSection() {
               }}
             />
 
-            {/* Contact shadow directly beneath Pink Hope Box base */}
             <div
               className="pointer-events-none absolute select-none"
               style={{
@@ -500,12 +508,12 @@ export function PinkHopeSection() {
               }}
             />
 
-            {/* Original NSC Girl on Mobile Table — Grounded at 89.00% Baseline */}
+            {/* Original NSC Girl on Mobile Table */}
             <div
               className="pointer-events-none absolute z-[4] select-none"
               style={{
                 left: "5%",
-                top: "45.01%",
+                top: "42.5%",
                 width: "35%",
                 filter: "drop-shadow(2px 5px 6px rgba(18, 10, 5, 0.40))",
               }}
@@ -522,12 +530,12 @@ export function PinkHopeSection() {
               </div>
             </div>
 
-            {/* Original Pink Hope Box on Mobile Table — Grounded at 89.00% Baseline */}
+            {/* Original Pink Hope Box on Mobile Table */}
             <div
               className="absolute z-[5] select-none"
               style={{
                 left: "44%",
-                top: "31.38%",
+                top: "27.5%",
                 width: "50%",
                 filter: "drop-shadow(2px 6px 8px rgba(18, 10, 5, 0.45))",
               }}
@@ -547,7 +555,7 @@ export function PinkHopeSection() {
                   type="button"
                   onClick={handleBoxActivate}
                   aria-label="Pink Hope Box — Tap to receive a note of hope"
-                  className={`absolute inset-0 z-10 w-full h-full rounded-2xl bg-transparent focus:outline-none ${
+                  className={`absolute inset-0 z-10 w-full h-full rounded-2xl bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 ${
                     interactionState === "idle"
                       ? "cursor-pointer active:scale-[0.98]"
                       : "cursor-default"
@@ -562,54 +570,43 @@ export function PinkHopeSection() {
               </div>
             </div>
 
-            {/* Mobile Idle Floating Instruction Banner */}
+            {/* Subtle top ribbon cue over clean dark chalkboard */}
             {interactionState === "idle" && (
-              <div
-                className={`absolute z-[10] pointer-events-none select-none transition-all duration-300 ${
-                  prefersReducedMotion ? "opacity-100" : "animate-in fade-in zoom-in-95 duration-300"
-                }`}
-                style={{
-                  left: "50%",
-                  top: "14%",
-                  transform: "translateX(-50%)",
-                  width: "88%",
-                }}
-              >
-                <div className="relative bg-[#FFFDF5] text-stone-900 px-3.5 py-2 rounded-xl border-2 border-[#F3D5DF] shadow-[0_6px_16px_rgba(0,0,0,0.5)] text-center font-mono">
-                  <div className="absolute -top-1.5 left-4 w-3 h-3 rounded-full bg-pink-500 shadow border border-pink-300" />
-                  <p className="font-bold text-xs text-stone-900 leading-tight">
-                    Tap the box to get a note of hope ♡
-                  </p>
-                  <p className="text-[10px] text-pink-700 font-semibold mt-0.5">
-                    A comforting message for you ✨
-                  </p>
-                </div>
+              <div className="pointer-events-none absolute top-3 inset-x-0 z-[10] flex justify-center px-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF5]/95 px-3.5 py-1 text-[11px] font-mono font-bold text-pink-900 shadow border border-[#F3D5DF]">
+                  <span>💌 Tap the box or press below for a note</span>
+                </span>
               </div>
             )}
+          </div>
 
-            {/* Mobile Revealed Note Overlay Inside Scene Window */}
-            {interactionState !== "idle" && currentMessage && (
+          {/* Dedicated Note Reader Stage / Primary Pull CTA Below Scene (Never obscures NSC Girl!) */}
+          {interactionState === "idle" ? (
+            <button
+              type="button"
+              onClick={handleBoxActivate}
+              className="w-full max-w-[420px] min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-r from-[#FDF1F5] to-[#FFFDF7] hover:from-white hover:to-white text-[#6D1B3B] font-mono text-xs sm:text-sm font-bold border-2 border-[#F1C7D7] shadow-[0_6px_18px_rgba(0,0,0,0.4)] flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+              style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}
+            >
+              <span aria-hidden="true">✨</span>
+              <span>Pull a Note of Hope ♡</span>
+            </button>
+          ) : (
+            currentMessage && (
               <div
                 role="dialog"
-                aria-modal="true"
+                aria-modal="false"
                 aria-label="Your note of hope"
-                className={`absolute z-[20] select-none transition-all ${
+                className={`relative z-20 w-full max-w-[420px] select-none transition-all ${
                   prefersReducedMotion ? "duration-0" : "duration-300 ease-out"
                 }`}
                 style={{
-                  left: "50%",
-                  top: "14%",
-                  transform:
-                    interactionState === "pulling"
-                      ? "translateX(-50%) translateY(30px) scale(0.9) rotate(0deg)"
-                      : "translateX(-50%) translateY(0) scale(1) rotate(-1deg)",
-                  width: "88%",
-                  maxWidth: "320px",
-                  opacity: interactionState === "pulling" ? 0.95 : 1,
+                  opacity: interactionState === "pulling" ? 0.78 : 1,
+                  transform: interactionState === "pulling" ? "translateY(6px) scale(0.98)" : "none",
                 }}
               >
                 <div
-                  className="relative w-full aspect-[283/210] rounded-xl overflow-hidden filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
+                  className="relative w-full min-h-[168px] px-7 py-7 flex flex-col items-center justify-center text-center drop-shadow-[0_12px_26px_rgba(0,0,0,0.65)]"
                   style={{
                     backgroundImage: "url('/assets/nsc/page05/message_paper/hope-message-paper-blank.png')",
                     backgroundSize: "100% 100%",
@@ -617,7 +614,7 @@ export function PinkHopeSection() {
                   }}
                 >
                   {/* Decorative binder clip */}
-                  <div className="absolute -top-1 right-4 w-5 h-5 z-10 pointer-events-none opacity-85">
+                  <div className="absolute -top-1.5 right-5 w-5 h-5 z-10 pointer-events-none opacity-85">
                     <Image
                       src="/assets/nsc/page05/decor/binder_clip.png"
                       alt=""
@@ -627,30 +624,27 @@ export function PinkHopeSection() {
                     />
                   </div>
 
-                  {/* Live HTML Text */}
-                  <div className="relative w-full h-full px-5 py-4 flex flex-col items-center justify-center text-center">
-                    <div
-                      dir={currentMessage.language_direction}
-                      className={`transition-opacity duration-300 w-full ${
-                        isTextVisible ? "opacity-100" : "opacity-0"
+                  <div
+                    dir={currentMessage.language_direction}
+                    className={`transition-opacity duration-300 w-full ${
+                      isTextVisible ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <p
+                      className={`text-stone-900 font-semibold leading-relaxed ${
+                        currentMessage.language_direction === "rtl"
+                          ? "font-sans text-[15px]"
+                          : "font-sans text-[14px]"
                       }`}
                     >
-                      <p
-                        className={`text-stone-900 font-medium leading-relaxed ${
-                          currentMessage.language_direction === "rtl"
-                            ? "font-sans text-xs sm:text-sm"
-                            : "font-sans text-[11px] sm:text-xs"
-                        }`}
-                      >
-                        {currentMessage.text}
-                      </p>
-                    </div>
+                      {currentMessage.text}
+                    </p>
                   </div>
                 </div>
 
-                {/* Mobile Action Controls Below Note */}
+                {/* Accessible Mobile Action Controls Below Note (>= 44px height) */}
                 <div
-                  className={`mt-2 flex items-center justify-center gap-3 transition-opacity duration-300 ${
+                  className={`mt-3 flex items-center justify-center gap-3 transition-opacity duration-300 ${
                     isTextVisible ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}
                 >
@@ -658,36 +652,30 @@ export function PinkHopeSection() {
                     type="button"
                     onClick={handleAnotherNote}
                     aria-label="Request another note of hope"
-                    className="cursor-pointer active:scale-95 transition-transform drop-shadow-md rounded-lg"
+                    className="min-h-[44px] flex-1 max-w-[200px] px-4 py-2 rounded-xl bg-[#FDF1F5] hover:bg-white text-[#7A1D42] font-mono text-xs font-bold border-2 border-[#F1C7D7] shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
                     style={{
                       WebkitTapHighlightColor: "transparent",
                       touchAction: "manipulation",
                     }}
                   >
-                    <Image
-                      src="/assets/nsc/page05/decor/another_note_button_art.png"
-                      alt="Another Note ♡"
-                      width={140}
-                      height={36}
-                      className="w-auto h-8 object-contain select-none"
-                    />
+                    <span>Another Note ♡</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleCloseNote}
                     aria-label="Close note and return to box"
-                    className="px-3 py-1 bg-black/60 backdrop-blur-sm text-[11px] font-mono text-stone-200 rounded-md border border-stone-600 hover:text-white active:scale-95 transition-all"
+                    className="min-h-[44px] px-5 py-2 bg-[#163D25] hover:bg-[#1E4F31] text-xs font-mono font-bold text-[#FCEFD5] rounded-xl border border-[#F3DFBC]/35 active:scale-95 transition-all cursor-pointer"
                   >
                     <span>Close</span>
                   </button>
                 </div>
               </div>
-            )}
-          </div>
+            )
+          )}
 
           {/* Dedicated Concept Card Below the Scene */}
-          <div className="relative w-full max-w-[420px] bg-[#FFFDF5] text-stone-900 p-3.5 rounded-xl border-2 border-[#F3D5DF] shadow-[0_8px_20px_rgba(0,0,0,0.5)] select-none">
+          <div className="relative w-full max-w-[420px] bg-[#FFFDF5] text-stone-900 p-4 rounded-xl border-2 border-[#F3D5DF] shadow-[0_8px_20px_rgba(0,0,0,0.5)] select-none">
             <div className="absolute -top-2 left-6 w-3.5 h-3.5 rounded-full bg-pink-500 shadow border border-pink-300" />
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full border-2 border-pink-400 bg-pink-50 flex items-center justify-center shrink-0 mt-0.5">
@@ -708,13 +696,13 @@ export function PinkHopeSection() {
           </div>
         </div>
 
-        {/* Mobile Navigation Button */}
-        <div className="relative z-10 w-full flex justify-center pt-2">
+        {/* Mobile Navigation Button (>= 44px touch target) */}
+        <div className="relative z-10 w-full flex justify-center pt-1">
           <button
             type="button"
             onClick={handleBackToBreakTime}
             aria-label="Return to The Break Time"
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#F4EBD9] hover:bg-[#EBDDC5] text-stone-900 rounded-lg shadow-md border border-[#D5C2A5] font-mono text-xs uppercase tracking-wider font-bold active:scale-95 transition-transform"
+            className="min-h-[44px] flex items-center gap-2 px-5 py-2.5 bg-[#F4EBD9] hover:bg-[#EBDDC5] text-stone-900 rounded-lg shadow-md border border-[#D5C2A5] font-mono text-xs uppercase tracking-wider font-bold active:scale-95 transition-transform"
             style={{
               WebkitTapHighlightColor: "transparent",
               touchAction: "manipulation",

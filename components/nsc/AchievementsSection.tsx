@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 
 interface CertificateItem {
   id: number;
@@ -51,15 +51,48 @@ const RIGHT_AWARDS: AwardItem[] = [
 
 export function AchievementsSection() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
+  const [mobileCertIdx, setMobileCertIdx] = useState(0);
+
+  const selectedCertIdx = selectedCert
+    ? CERTIFICATES.findIndex((c) => c.id === selectedCert.id)
+    : -1;
+
+  const stepSelectedCert = (delta: number) => {
+    if (selectedCertIdx < 0) return;
+    const nextIdx = (selectedCertIdx + delta + CERTIFICATES.length) % CERTIFICATES.length;
+    setSelectedCert(CERTIFICATES[nextIdx]);
+    setMobileCertIdx(nextIdx);
+  };
 
   useEffect(() => {
     if (!selectedCert) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
+      if (e.key === "Escape") {
+        setSelectedCert(null);
+      } else if (e.key === "ArrowLeft") {
+        const idx = CERTIFICATES.findIndex((c) => c.id === selectedCert.id);
+        const nextIdx = (idx - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+        setSelectedCert(CERTIFICATES[nextIdx]);
+        setMobileCertIdx(nextIdx);
+      } else if (e.key === "ArrowRight") {
+        const idx = CERTIFICATES.findIndex((c) => c.id === selectedCert.id);
+        const nextIdx = (idx + 1) % CERTIFICATES.length;
+        setSelectedCert(CERTIFICATES[nextIdx]);
+        setMobileCertIdx(nextIdx);
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [selectedCert]);
+
+  const activeMobileCert = CERTIFICATES[mobileCertIdx] || CERTIFICATES[0];
+  const allAwards = [...LEFT_AWARDS, ...RIGHT_AWARDS];
+  const mobileAwardTiers = [
+    allAwards.slice(0, 4),
+    allAwards.slice(4, 8),
+    allAwards.slice(8, 11),
+  ];
+  const tabletAwardTiers = [LEFT_AWARDS, RIGHT_AWARDS];
 
   return (
     <section
@@ -91,7 +124,7 @@ export function AchievementsSection() {
       {/* ── Layer 2: Warm Ambient Gallery Spotlight ── */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1200px] md:w-[1500px] h-[500px] sm:h-[650px] rounded-full pointer-events-none z-[2]"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1500px] h-[460px] sm:h-[650px] rounded-full pointer-events-none z-[2]"
         style={{
           background:
             "radial-gradient(ellipse at 50% 10%, rgba(255,215,110,0.16) 0%, rgba(255,160,50,0.06) 50%, transparent 75%)",
@@ -126,7 +159,7 @@ export function AchievementsSection() {
 
       {/* ── Layer 5: Main Content Container ── */}
       {/* Top padding clears enlarged fixed floating navigation at every breakpoint */}
-      <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-28 sm:pt-36 md:pt-42 lg:pt-46 pb-12 sm:pb-16">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-36 md:pt-42 lg:pt-46 pb-10 sm:pb-16">
         {/* ── 1. Main Title Banner ── */}
         <div className="flex flex-col items-center mb-6 sm:mb-8">
           <div className="relative inline-flex flex-col items-center max-w-xl sm:max-w-2xl md:max-w-3xl w-full">
@@ -211,9 +244,119 @@ export function AchievementsSection() {
           />
         </div>
 
-        {/* ── 4. 10 Original Certificates Grid (5 Desktop Columns × 2 Rows) ── */}
-        <div className="mb-14 sm:mb-20 max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 md:gap-5 lg:gap-6">
+        {/* ── 4A. Mobile Interactive Certificate Spotlight Carousel (< 768px) ── */}
+        <div className="md:hidden mb-12 max-w-[440px] mx-auto space-y-3.5">
+          {/* Featured Large Certificate Card */}
+          <button
+            type="button"
+            onClick={() => setSelectedCert(activeMobileCert)}
+            aria-label={`Inspect ${activeMobileCert.title} full size`}
+            className="group relative w-full overflow-hidden rounded-lg bg-[#0c1c11]/95 cursor-pointer shadow-[0_14px_28px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 block"
+            style={{ aspectRatio: "4/3" }}
+          >
+            {/* Walnut & Gold Picture Frame */}
+            <div
+              className="absolute inset-0 z-10 pointer-events-none rounded-lg"
+              style={{
+                boxShadow:
+                  "inset 0 0 0 4px #3d1f0d, inset 0 0 0 6.5px #c8a25a, inset 0 0 0 8px #1a0d05",
+                border: "2px solid #231106",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full shadow-[0_2px_4px_rgba(0,0,0,0.6)]"
+              style={{
+                background: "radial-gradient(circle at 35% 35%, #86efac 0%, #15803d 60%, #052e16 100%)",
+                border: "1px solid #4ade80",
+              }}
+            />
+
+            <div className="relative w-full h-full p-2.5">
+              <Image
+                src={activeMobileCert.src}
+                alt={activeMobileCert.title}
+                fill
+                sizes="(max-width: 767px) 92vw, 440px"
+                className="object-contain p-2"
+              />
+            </div>
+
+            <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-mono text-amber-200 border border-amber-300/40 shadow">
+              <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Zoom</span>
+            </span>
+          </button>
+
+          {/* Active Certificate Title & Carousel Controls */}
+          <div className="bg-[#0e2618]/90 border border-[#c8a25a]/40 rounded-xl p-3 text-center space-y-2.5 shadow-lg">
+            <p className="font-serif text-sm font-semibold text-amber-100 leading-snug">
+              {activeMobileCert.title}
+            </p>
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileCertIdx((prev) => (prev - 1 + CERTIFICATES.length) % CERTIFICATES.length)
+                }
+                aria-label="Previous certificate"
+                className="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#163824] hover:bg-[#1E4B30] text-amber-100 border border-amber-300/30 flex items-center justify-center gap-1 text-xs font-mono font-bold cursor-pointer active:scale-95 transition-all"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Prev</span>
+              </button>
+
+              <span className="font-mono text-xs font-bold text-amber-200 tracking-wider">
+                {mobileCertIdx + 1} / {CERTIFICATES.length}
+              </span>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileCertIdx((prev) => (prev + 1) % CERTIFICATES.length)
+                }
+                aria-label="Next certificate"
+                className="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#163824] hover:bg-[#1E4B30] text-amber-100 border border-amber-300/30 flex items-center justify-center gap-1 text-xs font-mono font-bold cursor-pointer active:scale-95 transition-all"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* 10 Certificate Thumbnails Grid (2 rows × 5 columns, >= 44px touch targets) */}
+          <div className="grid grid-cols-5 gap-1.5">
+            {CERTIFICATES.map((cert, idx) => {
+              const isSelected = idx === mobileCertIdx;
+              return (
+                <button
+                  key={cert.id}
+                  type="button"
+                  onClick={() => setMobileCertIdx(idx)}
+                  aria-label={`Select certificate ${idx + 1}: ${cert.title}`}
+                  aria-pressed={isSelected}
+                  className={`relative min-h-[44px] w-full aspect-[4/3] rounded overflow-hidden bg-[#0c1c11] cursor-pointer transition-all ${
+                    isSelected
+                      ? "ring-2 ring-amber-300 shadow-[0_0_12px_rgba(253,224,141,0.45)] scale-[1.03]"
+                      : "opacity-75 hover:opacity-100 border border-amber-300/20"
+                  }`}
+                >
+                  <Image
+                    src={cert.src}
+                    alt=""
+                    fill
+                    sizes="76px"
+                    className="object-contain p-0.5"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── 4B. Tablet/Desktop 10 Certificates Grid (>= 768px) ── */}
+        <div className="hidden md:block mb-14 sm:mb-20 max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5 lg:gap-6">
             {CERTIFICATES.map((cert) => (
               <button
                 key={cert.id}
@@ -249,7 +392,7 @@ export function AchievementsSection() {
                     src={cert.src}
                     alt={cert.title}
                     fill
-                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 260px"
+                    sizes="(max-width: 1024px) 25vw, 260px"
                     className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-103"
                   />
                 </div>
@@ -279,8 +422,114 @@ export function AchievementsSection() {
           </div>
         </div>
 
-        {/* ── 6. Exhibition Shelf (11 Real Awards + Center 5-Medal Rack) ── */}
-        <div className="relative w-full max-w-[1540px] mx-auto">
+        {/* ── 6A. Mobile & Tablet Multi-Tier Exhibition Shelves (< 1024px — ZERO horizontal cropping!) ── */}
+        <div className="lg:hidden relative w-full max-w-[820px] mx-auto space-y-6">
+          {/* Centerpiece Tier: 5 Algerian Merit Medals Display Rack */}
+          <div className="relative w-full flex flex-col items-center">
+            <div className="relative flex flex-col items-center justify-end px-4 z-15">
+              <div className="relative h-28 sm:h-36 w-auto flex items-end">
+                <Image
+                  src="/assets/nsc/page06/medals/rack_with_5_medals_authoritative.png"
+                  alt="Five Algerian Merit Gold Medals on Wooden Display Rack"
+                  width={1485}
+                  height={605}
+                  className="h-full w-auto max-w-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)]"
+                />
+              </div>
+            </div>
+            <div className="relative w-full z-10 mt-[-2px]">
+              <div className="w-full h-6 sm:h-8 relative overflow-hidden rounded-sm shadow-[0_10px_20px_rgba(0,0,0,0.85)]">
+                <Image
+                  src="/assets/nsc/page06/shelf/clean_wooden_shelf_plank.png"
+                  alt="Wooden Exhibition Shelf for Medals"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 820px"
+                  className="object-cover object-top select-none pointer-events-none"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile 3-Tier Trophies (< 640px) */}
+          <div className="sm:hidden space-y-6">
+            {mobileAwardTiers.map((tier, tierIdx) => (
+              <div key={tierIdx} className="relative w-full">
+                <div className="relative z-15 flex items-end justify-around gap-2 px-2">
+                  {tier.map((award) => (
+                    <div
+                      key={award.id}
+                      className="relative flex flex-col items-center justify-end flex-1 max-w-[23%]"
+                    >
+                      <div className="relative h-24 w-auto flex items-end">
+                        <Image
+                          src={award.src}
+                          alt={award.label}
+                          width={award.width}
+                          height={award.height}
+                          className="h-full w-auto object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="relative w-full z-10 mt-[-2px]">
+                  <div className="w-full h-6 relative overflow-hidden rounded-sm shadow-[0_10px_20px_rgba(0,0,0,0.85)]">
+                    <Image
+                      src="/assets/nsc/page06/shelf/clean_wooden_shelf_plank.png"
+                      alt="Wooden Trophy Shelf"
+                      fill
+                      sizes="100vw"
+                      className="object-cover object-top select-none pointer-events-none"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet 2-Tier Trophies (640px..1023px) */}
+          <div className="hidden sm:block space-y-7">
+            {tabletAwardTiers.map((tier, tierIdx) => (
+              <div key={tierIdx} className="relative w-full">
+                <div className="relative z-15 flex items-end justify-evenly gap-3 px-4">
+                  {tier.map((award) => (
+                    <div
+                      key={award.id}
+                      className="relative flex flex-col items-center justify-end"
+                    >
+                      <div className="relative h-32 md:h-36 w-auto flex items-end">
+                        <Image
+                          src={award.src}
+                          alt={award.label}
+                          width={award.width}
+                          height={award.height}
+                          className="h-full w-auto object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="relative w-full z-10 mt-[-2px]">
+                  <div className="w-full h-8 relative overflow-hidden rounded-sm shadow-[0_10px_20px_rgba(0,0,0,0.85)]">
+                    <Image
+                      src="/assets/nsc/page06/shelf/clean_wooden_shelf_plank.png"
+                      alt="Wooden Trophy Shelf"
+                      fill
+                      sizes="100vw"
+                      className="object-cover object-top select-none pointer-events-none"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── 6B. Desktop Panoramic Exhibition Shelf (>= 1024px) ── */}
+        <div className="hidden lg:block relative w-full max-w-[1540px] mx-auto">
           <div
             aria-hidden="true"
             className="absolute -top-24 left-1/2 -translate-x-1/2 w-4/5 h-44 pointer-events-none"
@@ -449,17 +698,17 @@ export function AchievementsSection() {
           aria-modal="true"
           aria-label={selectedCert.title}
           onClick={() => setSelectedCert(null)}
-          className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-black/88 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full bg-[#102216] border-2 border-[#c8a25a] rounded-xl p-4 sm:p-6 shadow-2xl flex flex-col items-center gap-4"
+            className="relative max-w-3xl w-full bg-[#102216] border-2 border-[#c8a25a] rounded-xl p-4 sm:p-6 shadow-2xl flex flex-col items-center gap-3.5"
           >
             <button
               type="button"
               onClick={() => setSelectedCert(null)}
               aria-label="Close certificate preview"
-              className="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black text-amber-200 border border-amber-300/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="absolute top-3 right-3 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/70 hover:bg-black text-amber-200 border border-amber-300/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
               <X className="w-5 h-5" />
             </button>
@@ -473,9 +722,35 @@ export function AchievementsSection() {
               />
             </div>
 
-            <p className="font-serif text-base sm:text-lg text-amber-100 text-center">
-              {selectedCert.title}
-            </p>
+            <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <p className="font-serif text-sm sm:text-base text-amber-100 text-center sm:text-left">
+                {selectedCert.title}
+              </p>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => stepSelectedCert(-1)}
+                  aria-label="Previous certificate in preview"
+                  className="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#193A26] hover:bg-[#224E34] text-amber-100 border border-amber-300/35 flex items-center justify-center gap-1 text-xs font-mono font-bold cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Prev</span>
+                </button>
+                <span className="font-mono text-xs text-amber-200 px-1.5">
+                  {selectedCertIdx + 1}/{CERTIFICATES.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => stepSelectedCert(1)}
+                  aria-label="Next certificate in preview"
+                  className="min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#193A26] hover:bg-[#224E34] text-amber-100 border border-amber-300/35 flex items-center justify-center gap-1 text-xs font-mono font-bold cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
